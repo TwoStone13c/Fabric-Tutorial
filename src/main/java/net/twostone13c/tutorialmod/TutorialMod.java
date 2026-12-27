@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.twostone13c.tutorialmod.block.ModBlocks;
 import net.twostone13c.tutorialmod.creativemodetab.ModCreativeModeTabs;
 import net.twostone13c.tutorialmod.data.ModDataComponents;
+import net.twostone13c.tutorialmod.effect.ModEffects;
 import net.twostone13c.tutorialmod.item.ModItems;
 import net.twostone13c.tutorialmod.item.custom.KaupenBowItem;
 import net.twostone13c.tutorialmod.sound.ModSounds;
@@ -34,6 +35,8 @@ public class TutorialMod implements ModInitializer {
 		ModStats.registerStats();
 
 		ModSounds.registerSounds();
+
+		ModEffects.registerEffects();
 		
 		ModDataComponents.registerDataComponents();
 

@@ -69,6 +69,8 @@
 	"stat.tutorialmod.chisel_used": "Blocks Chiseled",
 	"sounds.tutorialmod.chisel_use": "Using Chisel",
 	"subtitles.tutorialmod.bar_brawl": "Bar Brawl Playing",
+	"effect.tutorialmod.stinky": "Stinky",
+	"effect.tutorialmod.stinky.description": "Causes entities around you to take damage",
 
     "tooltip.tutorialmod.chisel": "Press §eShift§r for more Information!",
     "tooltip.tutorialmod.chisel.shift_down": "Chisels Blocks into other Blocks",
