@@ -1,6 +1,7 @@
 package net.twostone13c.tutorialmod.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricBrewingProvider;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
@@ -263,6 +264,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.ECHO_SHARD), has(Items.ECHO_SHARD))
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.save(output);
+				
+				FabricBrewingProvider brewingProvider = new ModBrewingProvider(output);
+				brewingProvider.buildRecipes();
 			}
 		};
 	}
