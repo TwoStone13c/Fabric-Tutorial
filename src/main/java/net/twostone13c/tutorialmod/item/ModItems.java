@@ -14,6 +14,7 @@ import net.twostone13c.tutorialmod.TutorialMod;
 import net.twostone13c.tutorialmod.block.ModBlocks;
 import net.twostone13c.tutorialmod.datagen.ModCompostablesDataProvider;
 import net.twostone13c.tutorialmod.datagen.ModFuelsDataProvider;
+import net.twostone13c.tutorialmod.datagen.ModJukeboxSongs;
 import net.twostone13c.tutorialmod.food.ModFoods;
 import net.twostone13c.tutorialmod.item.custom.BedrockPickaxeItem;
 import net.twostone13c.tutorialmod.item.custom.ChiselItem;
@@ -98,6 +99,12 @@ public class ModItems {
 			properties -> new PlaceOnFluidBlockItem(ModBlocks.RICE_CROP, properties
 					.useItemDescriptionPrefix()));
 
+	public static final Item BAR_BRAWL_MUSIC_DISC = registerItem("bar_brawl_music_disc",
+			properties -> new Item(properties
+					.jukeboxPlayable(ModJukeboxSongs.BAR_BRAWL_KEY)
+					.stacksTo(1)
+					.rarity(Rarity.UNCOMMON)));
+
 	private static Item registerItem(String name, Function<Item.Properties, Item> function) {
 		return Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, name),
 				function.apply(new Item.Properties().setId(
@@ -120,6 +127,10 @@ public class ModItems {
 					output.insertAfter(Items.IRON_INGOT, FLUORITE);
 					output.insertAfter(Items.RAW_IRON, RAW_FLUORITE);
 				});
+
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> {
+			output.insertAfter(Items.MUSIC_DISC_FLURRY, ModItems.BAR_BRAWL_MUSIC_DISC);
+		});
 	}
 	
 }

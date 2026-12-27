@@ -71,6 +71,9 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 		builder(ItemTags.BOW_ENCHANTABLE)
 				.add(key(ModItems.KAUPEN_BOW));
 
+		builder(ItemTags.CREEPER_DROP_MUSIC_DISCS)
+				.add(key(ModItems.BAR_BRAWL_MUSIC_DISC));
+
 	}
 
 	private ResourceKey<Item> key(Item item) {

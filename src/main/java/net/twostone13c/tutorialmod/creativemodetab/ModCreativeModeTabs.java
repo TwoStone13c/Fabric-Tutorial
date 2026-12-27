@@ -47,6 +47,8 @@ public class ModCreativeModeTabs {
 						output.accept(ModItems.RICE_SHOOT);
 
 						output.accept(ModItems.COMBUSTIBLE_SPORES);
+
+						output.accept(ModItems.BAR_BRAWL_MUSIC_DISC);
 					})
 					.build());
 	
