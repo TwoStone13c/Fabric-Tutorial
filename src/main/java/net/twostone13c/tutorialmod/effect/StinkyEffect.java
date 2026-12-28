@@ -19,7 +19,7 @@ public class StinkyEffect extends MobEffect implements FabricMobEffect {
 
 	@Override
 	public boolean applyEffectTick(ServerLevel serverLevel, LivingEntity mob, int amplification) {
-		AABB boundingBox = mob.getBoundingBox().inflate((amplification + 1) * 10.0);
+		AABB boundingBox = mob.getBoundingBox().inflate((amplification + 1) * 1000.0);
 		List<Entity> entities = serverLevel.getEntities(mob, boundingBox);
 
 		for (Entity entity : entities) {
