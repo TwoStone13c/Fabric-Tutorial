@@ -4,7 +4,8 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"BedrockMiningMixin",
-		"ExampleMixin"
+      "ExampleMixin",
+      "StinkyAttributionMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

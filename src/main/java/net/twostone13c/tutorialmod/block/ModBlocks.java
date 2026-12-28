@@ -118,6 +118,8 @@ public class ModBlocks {
 
 	public static final Block HONEY_BERRY_BUSH = registerBlockWithoutBlockItem("honey_berry_bush",
 			properties -> new HoneyBerryBushBlock(properties
+					.noCollision()
+					.noOcclusion()
 					.randomTicks()
 					.instabreak()
 					.sound(BlockSoundSets.SWEET_BERRY_BUSH)
