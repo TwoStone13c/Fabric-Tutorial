@@ -18,22 +18,18 @@ public final class ExpDuplicator {
 	private ExpDuplicator() {
 	}
 	
-	public static int multiplyExperience(ServerLevel level, @Nullable Entity source, int experience) {
-		if (experience <= 0) {
-			return experience;
-		}
-		
+	public static boolean grantMobExperience(ServerLevel level, @Nullable Entity source, int experience) {
 		Player player = getPlayer(source);
-		return player == null ? experience : multiplyExperience(level, player, player.getMainHandItem(), experience);
+		return player != null && grantExperience(level, player, player.getMainHandItem(), experience);
 	}
 	
-	public static int multiplyMiningExperience(ServerLevel level, int experience) {
+	public static boolean grantMiningExperience(ServerLevel level, int experience) {
 		MiningContext context = MINING_CONTEXT.get();
 		if (context == null || context.player().level() != level) {
-			return experience;
+			return false;
 		}
 		
-		return multiplyExperience(level, context.player(), context.tool(), experience);
+		return grantExperience(level, context.player(), context.tool(), experience);
 	}
 	
 	public static void withMiningContext(@Nullable Player player, ItemStack tool, Runnable action) {
@@ -55,21 +51,23 @@ public final class ExpDuplicator {
 		}
 	}
 	
-	private static int multiplyExperience(ServerLevel level, @Nullable Player player, ItemStack tool, int experience) {
+	private static boolean grantExperience(ServerLevel level, Player player, ItemStack tool, int experience) {
 		if (experience <= 0 || player == null) {
-			return experience;
+			return false;
 		}
 		
 		Holder<Enchantment> enchantment = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
 				.getOrThrow(ModEnchantments.EXP_DUPLICATOR);
 		int enchantmentLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, tool);
 		if (enchantmentLevel <= 0) {
-			return experience;
+			return false;
 		}
 		
 		long multiplier = (long) EXPERIENCE_MULTIPLIER * enchantmentLevel;
-		return experience > Integer.MAX_VALUE / multiplier
+		int multipliedExperience = experience > Integer.MAX_VALUE / multiplier
 				? Integer.MAX_VALUE : (int) (experience * multiplier);
+		player.giveExperiencePoints(multipliedExperience);
+		return true;
 	}
 	
 	private static @Nullable Player getPlayer(@Nullable Entity source) {

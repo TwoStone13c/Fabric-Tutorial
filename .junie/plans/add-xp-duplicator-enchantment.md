@@ -16,6 +16,8 @@ enchantment level when the player uses an enchanted weapon, bow, or tool.
 - Make it available from the enchanting table and as enchanted-book loot.
 - Leave XP unchanged when the relevant weapon/bow/tool is not enchanted, the player is not the XP recipient, or the
   source awards no XP.
+- When the enchantment applies, grant the multiplied XP directly to the player instead of spawning XP orbs; preserve
+  vanilla orb behavior for all other XP awards.
 
 ### Scope
 
@@ -38,9 +40,9 @@ enchantment level when the player uses an enchanted weapon, bow, or tool.
 
 Define the enchantment as dynamic registry data and use a shared runtime helper to check the killing player’s weapon or
 mining player’s tool and apply a multiplier based on the enchantment level. Add narrowly scoped mixins at the mob and
-block XP award points so
-the original XP amount can be multiplied without recreating the award. Resolve the attacking player for mob XP,
-including projectile ownership where applicable, and use the actual mining player/tool context for block XP.
+block XP award points. For eligible enchanted awards, grant the multiplied amount directly to the responsible player and
+cancel the corresponding XP-orb spawn; preserve the original orb award otherwise. Resolve the attacking player for mob
+XP, including projectile ownership where applicable, and use the actual mining player/tool context for block XP.
 
 ### Architecture Diagram
 
@@ -82,13 +84,14 @@ has the enchantment.
   data, and a loot table that randomly selects an enchanted book at level I, II, III, or IV.
 - Compile the mod after adding the enchantment and both XP hooks.
 - In a test world, compare baseline XP with XP from an enchanted weapon/bow kill and an enchanted-tool XP-dropping block
-  break; each enchanted case should apply the configured multiplier.
+  break; each enchanted case should grant the configured amount directly without spawning XP orbs.
 
 ### Key Scenarios
 
 - Confirm the enchantment is selectable at the enchanting table and appears through its configured loot source.
 - Confirm non-enchanted weapons/tools and non-player XP sources retain vanilla XP behavior.
-- Confirm vanilla and mod weapons, bows, and tools are accepted and no XP award is multiplied twice.
+- Confirm vanilla and mod weapons, bows, and tools are accepted, eligible XP is granted once without orbs, and other XP
+  awards retain vanilla orb behavior.
 
 # Delivery Steps
 
@@ -161,3 +164,13 @@ Each enchantment level multiplies XP by an additional `1,000,000×` (for example
 - Update the shared XP multiplier calculation to use the enchantment level while preserving overflow-safe saturation.
 - Confirm levels I, II, III, and IV map to multipliers `1,000,000`, `2,000,000`, `3,000,000`, and `4,000,000`.
 - Run `./gradlew build` and inspect the resulting calculation.
+
+### ✓ Step 8: Grant enchanted XP directly to the player
+
+When an eligible player earns XP with `Exp Duplicator`, the level-scaled amount is immediately added to their XP total
+without spawning an XP orb; other awards keep vanilla behavior.
+
+- Replace the mob and block orb-amount modifiers with focused wrappers that directly grant XP for eligible enchanted
+  awards and call the original orb award for ineligible or non-player cases.
+- Ensure zero-XP sources remain untouched and that direct grants cannot be accompanied by duplicate XP orbs.
+- Run `./gradlew build` and validate both award hooks, including unenchanted and non-player fallback paths.
