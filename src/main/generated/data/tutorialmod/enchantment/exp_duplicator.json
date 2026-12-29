@@ -1,0 +1,21 @@
+{
+  "anvil_cost": 2,
+  "description": {
+    "translate": "enchantment.tutorialmod.exp_duplicator"
+  },
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 0
+  },
+  "max_level": 255,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 0
+  },
+  "primary_items": "#tutorialmod:enchantable/exp_duplicator",
+  "slots": [
+    "mainhand"
+  ],
+  "supported_items": "#tutorialmod:enchantable/exp_duplicator",
+  "weight": 5
+}

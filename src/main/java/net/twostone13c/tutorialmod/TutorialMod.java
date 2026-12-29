@@ -16,6 +16,7 @@ import net.twostone13c.tutorialmod.data.ModDataComponents;
 import net.twostone13c.tutorialmod.effect.ModEffects;
 import net.twostone13c.tutorialmod.item.ModItems;
 import net.twostone13c.tutorialmod.item.custom.KaupenBowItem;
+import net.twostone13c.tutorialmod.loot.ModLootTableModifiers;
 import net.twostone13c.tutorialmod.potion.ModPotions;
 import net.twostone13c.tutorialmod.sound.ModSounds;
 import net.twostone13c.tutorialmod.stat.ModStats;
@@ -41,6 +42,7 @@ public class TutorialMod implements ModInitializer {
 		ModPotions.registerPotions();
 		
 		ModDataComponents.registerDataComponents();
+		ModLootTableModifiers.register();
 
 		PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
 			boolean pickaxeThatCanBreakBedrock = player.getMainHandItem().is(ModItems.OBSIDIAN_PICKAXE) || player.getMainHandItem().is(ModItems.BEDROCK_PICKAXE);

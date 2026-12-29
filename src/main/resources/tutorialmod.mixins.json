@@ -4,8 +4,12 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"BedrockMiningMixin",
-      "ExampleMixin",
-      "StinkyAttributionMixin"
+		"BlockEntityMiningContextMixin",
+		"BlockExperienceMixin",
+		"BlockMiningContextMixin",
+		"ExampleMixin",
+		"MobExperienceMixin",
+		"StinkyAttributionMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

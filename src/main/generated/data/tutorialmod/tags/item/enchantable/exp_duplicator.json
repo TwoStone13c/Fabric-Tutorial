@@ -1,0 +1,17 @@
+{
+  "values": [
+    "#minecraft:swords",
+    "#minecraft:spears",
+    "#minecraft:axes",
+    "#minecraft:pickaxes",
+    "#minecraft:shovels",
+    "#minecraft:hoes",
+    "#minecraft:enchantable/bow",
+    "minecraft:crossbow",
+    "minecraft:trident",
+    "minecraft:mace",
+    "minecraft:shears",
+    "tutorialmod:chisel",
+    "tutorialmod:sculkbeam_staff"
+  ]
+}

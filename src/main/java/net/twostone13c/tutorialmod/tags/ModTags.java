@@ -24,6 +24,7 @@ public class ModTags {
 		public static final TagKey<Item> OBSIDIAN_TOOL_MATERIALS = createTag("obsidian_tool_materials");
 		public static final TagKey<Item> BEDROCK_TOOL_MATERIALS = createTag("bedrock_tool_materials");
 		public static final TagKey<Item> FLUORITE_REPAIR = createTag("fluorite_repair");
+		public static final TagKey<Item> EXP_DUPLICATOR_ENCHANTABLE = createTag("enchantable/exp_duplicator");
 
 		private static TagKey<Item> createTag(String name) {
 			return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, name));

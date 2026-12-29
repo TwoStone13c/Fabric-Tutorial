@@ -35,6 +35,21 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 
 		builder(ModTags.Items.FLUORITE_REPAIR)
 				.add(key(ModItems.FLUORITE));
+		
+		builder(ModTags.Items.EXP_DUPLICATOR_ENCHANTABLE)
+				.addTag(ItemTags.SWORDS)
+				.addTag(ItemTags.SPEARS)
+				.addTag(ItemTags.AXES)
+				.addTag(ItemTags.PICKAXES)
+				.addTag(ItemTags.SHOVELS)
+				.addTag(ItemTags.HOES)
+				.addTag(ItemTags.BOW_ENCHANTABLE)
+				.add(key(Items.CROSSBOW))
+				.add(key(Items.TRIDENT))
+				.add(key(Items.MACE))
+				.add(key(Items.SHEARS))
+				.add(key(ModItems.CHISEL))
+				.add(key(ModItems.SCULKBEAM_STAFF));
 
 		builder(ItemTags.SWORDS)
 				.add(key(ModItems.FLUORITE_SWORD));

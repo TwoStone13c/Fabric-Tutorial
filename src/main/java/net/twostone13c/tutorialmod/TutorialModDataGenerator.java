@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.twostone13c.tutorialmod.datagen.*;
+import net.twostone13c.tutorialmod.enchantment.ModEnchantments;
 
 public class TutorialModDataGenerator implements DataGeneratorEntrypoint {
 	@Override
@@ -14,6 +15,7 @@ public class TutorialModDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModModelProvider::new);
 		pack.addProvider(ModBlockTagsProvider::new);
 		pack.addProvider(ModBlockLootTableProvider::new);
+		pack.addProvider(ModEnchantedBookLootProvider::new);
 		pack.addProvider(ModRecipeProvider::new);
 		pack.addProvider(ModFuelsDataProvider::new);
 		pack.addProvider(ModCompostablesDataProvider::new);
@@ -29,5 +31,6 @@ public class TutorialModDataGenerator implements DataGeneratorEntrypoint {
 		registryBuilder.add(Registries.PAINTING_VARIANT, ModPaintings::bootstrap);
 		registryBuilder.add(Registries.JUKEBOX_SONG, ModJukeboxSongs::bootstrap);
 		registryBuilder.add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap);
+		registryBuilder.add(Registries.ENCHANTMENT, ModEnchantments::bootstrap);
 	}
 }

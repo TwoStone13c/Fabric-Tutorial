@@ -1,0 +1,83 @@
+package net.twostone13c.tutorialmod.enchantment;
+
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import org.jspecify.annotations.Nullable;
+
+public final class ExpDuplicator {
+	private static final int EXPERIENCE_MULTIPLIER = 1_000_000;
+	private static final ThreadLocal<MiningContext> MINING_CONTEXT = new ThreadLocal<>();
+	
+	private ExpDuplicator() {
+	}
+	
+	public static int multiplyExperience(ServerLevel level, @Nullable Entity source, int experience) {
+		if (experience <= 0) {
+			return experience;
+		}
+		
+		Player player = getPlayer(source);
+		return player == null ? experience : multiplyExperience(level, player, player.getMainHandItem(), experience);
+	}
+	
+	public static int multiplyMiningExperience(ServerLevel level, int experience) {
+		MiningContext context = MINING_CONTEXT.get();
+		if (context == null || context.player().level() != level) {
+			return experience;
+		}
+		
+		return multiplyExperience(level, context.player(), context.tool(), experience);
+	}
+	
+	public static void withMiningContext(@Nullable Player player, ItemStack tool, Runnable action) {
+		MiningContext previous = MINING_CONTEXT.get();
+		if (player == null) {
+			MINING_CONTEXT.remove();
+		} else {
+			MINING_CONTEXT.set(new MiningContext(player, tool));
+		}
+		
+		try {
+			action.run();
+		} finally {
+			if (previous == null) {
+				MINING_CONTEXT.remove();
+			} else {
+				MINING_CONTEXT.set(previous);
+			}
+		}
+	}
+	
+	private static int multiplyExperience(ServerLevel level, @Nullable Player player, ItemStack tool, int experience) {
+		if (experience <= 0 || player == null) {
+			return experience;
+		}
+		
+		Holder<Enchantment> enchantment = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+				.getOrThrow(ModEnchantments.EXP_DUPLICATOR);
+		if (EnchantmentHelper.getItemEnchantmentLevel(enchantment, tool) <= 0) {
+			return experience;
+		}
+		
+		return experience > Integer.MAX_VALUE / EXPERIENCE_MULTIPLIER
+				? Integer.MAX_VALUE : experience * EXPERIENCE_MULTIPLIER;
+	}
+	
+	private static @Nullable Player getPlayer(@Nullable Entity source) {
+		if (source instanceof Player player) {
+			return player;
+		}
+		
+		return source instanceof Projectile projectile && projectile.getOwner() instanceof Player player ? player : null;
+	}
+	
+	private record MiningContext(Player player, ItemStack tool) {
+	}
+}
