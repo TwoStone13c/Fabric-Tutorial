@@ -23,7 +23,6 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
-import net.twostone13c.tutorialmod.effect.ModEffects;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
@@ -154,7 +153,6 @@ public class KaupenBowItem extends BowItem {
 			player.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 40, 255, false, false, true));
 			player.addEffect(new MobEffectInstance(MobEffects.LUCK, 40, 255, false, false, true));
 			player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 40, 255, false, false, true));
-			player.addEffect(new MobEffectInstance(ModEffects.STINKY, 40, 255, false, false, true));
 		}
 		
 		super.inventoryTick(itemStack, level, owner, slot);

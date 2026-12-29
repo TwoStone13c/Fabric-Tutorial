@@ -6,12 +6,12 @@ sessionId: session-261227-093811-cyu3
 
 ### Overview & Goals
 
-Add an `Exp Duplicator` enchantment that multiplies XP from mob kills and XP-dropping block mining by `1,000,000` when
-the player uses an enchanted weapon, bow, or tool.
+Add an `Exp Duplicator` enchantment that multiplies XP from mob kills and XP-dropping block mining by `1,000,000` per
+enchantment level when the player uses an enchanted weapon, bow, or tool.
 
 ### Functional Requirements
 
-- Support enchantment levels I–CCLV (maximum level 255), with the same fixed `1,000,000×` XP multiplier at every level.
+- Support enchantment levels I–CCLV (maximum level 255), with level N applying an `N × 1,000,000` XP multiplier.
 - Support vanilla weapons, bows, and tools plus this mod’s corresponding items.
 - Make it available from the enchanting table and as enchanted-book loot.
 - Leave XP unchanged when the relevant weapon/bow/tool is not enchanted, the player is not the XP recipient, or the
@@ -37,7 +37,8 @@ the player uses an enchanted weapon, bow, or tool.
 ### Proposed Changes
 
 Define the enchantment as dynamic registry data and use a shared runtime helper to check the killing player’s weapon or
-mining player’s tool and apply the fixed multiplier. Add narrowly scoped mixins at the mob and block XP award points so
+mining player’s tool and apply a multiplier based on the enchantment level. Add narrowly scoped mixins at the mob and
+block XP award points so
 the original XP amount can be multiplied without recreating the award. Resolve the attacking player for mob XP,
 including projectile ownership where applicable, and use the actual mining player/tool context for block XP.
 
@@ -50,7 +51,7 @@ K[Mob XP context] --> M[Mob XP hook]
 B[Block XP context] --> N[Block XP hook]
 M --> C
 N --> C
-C --> X[Fixed 1,000,000x XP]
+C --> X[Level x 1,000,000 XP]
 P[Player weapon, bow, or tool] --> C
 ```
 
@@ -93,8 +94,9 @@ has the enchantment.
 
 ### ✓ Step 1: Define the enchantment registry data and item eligibility
 
-The single-level `Exp Duplicator` exists as dynamic registry data and accepts the intended vanilla and mod weapons,
-bows, and tools.
+The level-I–CCLV `Exp Duplicator` exists as dynamic registry data and accepts the intended vanilla and mod weapons,
+bows,
+and tools.
 
 - Add its resource key and bootstrap definition in `enchantment/ModEnchantments.java`, including level, weight, and
   enchanting costs.
@@ -136,7 +138,7 @@ Players can obtain the enchantment from the enchanting table and configured ench
 
 ### ✓ Step 5: Expand bow eligibility and set the requested XP multiplier
 
-The normal single enchantment level applies a `1,000,000×` XP multiplier and is eligible for vanilla and mod bows.
+Level I applies a `1,000,000×` XP multiplier and the enchantment is eligible for vanilla and mod bows.
 
 - Verify vanilla bow eligibility and add any mod bows to the enchantable item tag.
 - Change the shared multiplier using overflow-safe arithmetic so positive XP awards saturate safely when they exceed the
@@ -148,6 +150,14 @@ The normal single enchantment level applies a `1,000,000×` XP multiplier and is
 `Exp Duplicator` supports levels I–CCLV, while each generated enchanted-book loot roll randomly selects one book at
 level I, II, III, or IV.
 
-- Set the enchantment’s maximum level to 255 while keeping the XP multiplier fixed at `1,000,000×` for all levels.
+- Set the enchantment’s maximum level to 255 and keep the normal-level multiplier at `1,000,000×`.
 - Generate four equally weighted enchanted-book options with levels 1, 2, 3, and 4.
 - Run data generation and `./gradlew build`; inspect the generated maximum level and all four loot options.
+
+### ✓ Step 7: Scale the XP multiplier with enchantment level
+
+Each enchantment level multiplies XP by an additional `1,000,000×` (for example, level II applies `2,000,000×`).
+
+- Update the shared XP multiplier calculation to use the enchantment level while preserving overflow-safe saturation.
+- Confirm levels I, II, III, and IV map to multipliers `1,000,000`, `2,000,000`, `3,000,000`, and `4,000,000`.
+- Run `./gradlew build` and inspect the resulting calculation.

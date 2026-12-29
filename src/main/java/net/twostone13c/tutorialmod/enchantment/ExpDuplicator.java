@@ -62,12 +62,14 @@ public final class ExpDuplicator {
 		
 		Holder<Enchantment> enchantment = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
 				.getOrThrow(ModEnchantments.EXP_DUPLICATOR);
-		if (EnchantmentHelper.getItemEnchantmentLevel(enchantment, tool) <= 0) {
+		int enchantmentLevel = EnchantmentHelper.getItemEnchantmentLevel(enchantment, tool);
+		if (enchantmentLevel <= 0) {
 			return experience;
 		}
 		
-		return experience > Integer.MAX_VALUE / EXPERIENCE_MULTIPLIER
-				? Integer.MAX_VALUE : experience * EXPERIENCE_MULTIPLIER;
+		long multiplier = (long) EXPERIENCE_MULTIPLIER * enchantmentLevel;
+		return experience > Integer.MAX_VALUE / multiplier
+				? Integer.MAX_VALUE : (int) (experience * multiplier);
 	}
 	
 	private static @Nullable Player getPlayer(@Nullable Entity source) {

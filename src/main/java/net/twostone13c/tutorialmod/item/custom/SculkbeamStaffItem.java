@@ -22,7 +22,6 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.twostone13c.tutorialmod.effect.ModEffects;
 import org.jspecify.annotations.NonNull;
 
 import java.util.function.Consumer;
@@ -107,7 +106,6 @@ public class SculkbeamStaffItem extends Item {
 			player.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 40, 255, false, false, true));
 			player.addEffect(new MobEffectInstance(MobEffects.LUCK, 40, 255, false, false, true));
 			player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 40, 255, false, false, true));
-			player.addEffect(new MobEffectInstance(ModEffects.STINKY, 40, 255, false, false, true));
 		}
 		
 		super.inventoryTick(itemStack, level, owner, slot);
