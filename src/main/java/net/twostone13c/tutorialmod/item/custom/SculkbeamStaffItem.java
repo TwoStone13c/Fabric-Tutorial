@@ -27,6 +27,8 @@ import org.jspecify.annotations.NonNull;
 import java.util.function.Consumer;
 
 public class SculkbeamStaffItem extends Item {
+	private static final double MAX_BEAM_DISTANCE = 1000.0;
+
 	public SculkbeamStaffItem(Properties properties) {
 		super(properties);
 	}
@@ -60,7 +62,7 @@ public class SculkbeamStaffItem extends Item {
 		
 		Vec3 start = player.getEyePosition();
 		Vec3 direction = player.getLookAngle().normalize();
-		double maxDistance = 1000000.0;
+		double maxDistance = MAX_BEAM_DISTANCE;
 		
 		// Spawn sonic boom particles along the beam path
 		for (int i = 1; i <= (int) maxDistance; i++) {

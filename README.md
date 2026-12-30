@@ -52,7 +52,11 @@ open the game window. To run only those tests, use the same opt-in after accepti
 ```
 
 The test sources are in `src/gametest/java/`, and results are written under
-`build/`.
+`build/`. GameTests cover registered content, custom block interactions,
+crops, tools and weapon abilities, Stinky's registration/tick cadence, and
+the XP enchantment's mob award hook and mining multiplier logic. They do not
+validate the Stinky effect's wide-area damage, client rendering, textures, or
+probabilistic loot outcomes.
 
 ## Running
 
