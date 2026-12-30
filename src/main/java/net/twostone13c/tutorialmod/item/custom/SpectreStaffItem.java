@@ -34,9 +34,6 @@ import java.util.function.Consumer;
 public class SpectreStaffItem extends Item {
 	public static final String SPECTRE_VEX_TAG = "tutorialmod.spectre_staff_vex";
 	private static final double SHOT_RANGE = 1000.0;
-	private static final int SHOT_COOLDOWN = 0;
-	private static final int SUMMON_COOLDOWN = 0;
-	private static final int BLINK_COOLDOWN = 0;
 	private static final int VEX_LIFETIME = 20 * 20;
 	
 	public SpectreStaffItem(Properties properties) {
@@ -111,8 +108,6 @@ public class SpectreStaffItem extends Item {
 			target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
 			player.heal(10000000000000.0F);
 		}
-		
-		player.getCooldowns().addCooldown(staff, SHOT_COOLDOWN);
 	}
 	
 	private static void summonVexes(ServerLevel level, Player player, ItemStack staff) {
@@ -141,7 +136,6 @@ public class SpectreStaffItem extends Item {
 		
 		level.playSound(null, player.getX(), player.getY(), player.getZ(),
 				SoundEvents.EVOKER_CAST_SPELL, SoundSource.PLAYERS, 1.0F, 0.9F);
-		player.getCooldowns().addCooldown(staff, SUMMON_COOLDOWN);
 	}
 	
 	private static void blink(ServerLevel level, Player player, ItemStack staff) {
@@ -169,7 +163,6 @@ public class SpectreStaffItem extends Item {
 			level.playSound(null, destination.x, destination.y, destination.z,
 					SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.8F, 1.2F);
 		}
-		player.getCooldowns().addCooldown(staff, BLINK_COOLDOWN);
 	}
 	
 	@Override

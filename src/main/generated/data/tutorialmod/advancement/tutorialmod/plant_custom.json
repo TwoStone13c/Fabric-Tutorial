@@ -1,0 +1,51 @@
+{
+  "parent": "tutorialmod:tutorialmod/root",
+  "criteria": {
+    "berries": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "tutorialmod:honey_berry_bush"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "rice": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "tutorialmod:rice_crop"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    },
+    "strawberry": {
+      "conditions": {
+        "location": {
+          "type": "minecraft:match_block",
+          "blocks": "tutorialmod:strawberry_crop"
+        }
+      },
+      "trigger": "minecraft:placed_block"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.tutorialmod.plant_custom.description"
+    },
+    "icon": {
+      "id": "tutorialmod:rice_shoot"
+    },
+    "title": {
+      "translate": "advancements.tutorialmod.plant_custom.title"
+    }
+  },
+  "requirements": [
+    [
+      "berries",
+      "rice",
+      "strawberry"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

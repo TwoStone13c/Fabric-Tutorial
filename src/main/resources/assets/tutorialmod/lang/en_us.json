@@ -92,5 +92,11 @@
 	"sounds.tutorialmod.kaupen_bow_full_charge": "Kaupen Bow fires",
 	"tooltip.tutorialmod.sculkbeam_staff": "Overpowered Weapon that shoots Sonic Booms and gives you multiple positive effects",
 	"tooltip.tutorialmod.spectre_staff.line1": "Use: spectral arrow | Sneak-use: summon vexes",
-	"tooltip.tutorialmod.spectre_staff.line2": "Sprint-use: blink through thin walls; shots chill and drain foes"
+	"tooltip.tutorialmod.spectre_staff.line2": "Sprint-use: blink through thin walls; shots chill and drain foes",
+	"advancements.tutorialmod.root.title": "TutorialMod Advancements",
+	"advancements.tutorialmod.root.description": "TutorialMod Advancements Pretty Cool!",
+	"advancements.tutorialmod.plant_custom.title": "Plant a Custom Plant",
+	"advancements.tutorialmod.plant_custom.description": "Planting these custom plants is pretty neat!",
+	"advancements.tutorialmod.chisel_stone.title": "Chiseled in History!",
+	"advancements.tutorialmod.chisel_stone.description": "You used a chisel on Stone. Awesome!"
 }
