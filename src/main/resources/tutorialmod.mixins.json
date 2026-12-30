@@ -9,6 +9,7 @@
 		"BlockMiningContextMixin",
 		"ExampleMixin",
 		"MobExperienceMixin",
+		"SpectreVexAllianceMixin",
 		"StinkyAttributionMixin"
 	],
 	"injectors": {

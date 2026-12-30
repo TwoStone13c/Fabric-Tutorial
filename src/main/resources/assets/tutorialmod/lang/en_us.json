@@ -20,6 +20,7 @@
 
 	"item.tutorialmod.kaupen_bow": "Kaupen Bow",
 	"item.tutorialmod.sculkbeam_staff": "Sculkbeam Staff",
+	"item.tutorialmod.spectre_staff": "Spectre Staff",
 
 	"item.tutorialmod.fluorite_helmet": "Fluorite Helmet",
 	"item.tutorialmod.fluorite_chestplate": "Fluorite Chestplate",
@@ -27,7 +28,7 @@
 	"item.tutorialmod.fluorite_boots": "Fluorite Boots",
 
 	"item.tutorialmod.fluorite_horse_armor": "Fluorite Horse Armor",
-  "enchantment.tutorialmod.exp_duplicator": "Exp Duplicator",
+	"enchantment.tutorialmod.exp_duplicator": "Exp Duplicator",
 	"item.tutorialmod.bar_brawl_music_disc": "Bar Brawl Music Disc",
 	"jukebox_song.tutorialmod.bar_brawl": "Bar Brawl Music Disc",
 	"jukebox_song.tutorialmod.bar_brawl.desc": "Bryan Tech - Bar Brawl (CC0)",
@@ -69,6 +70,9 @@
 	"painting.tutorialmod.shrimp.author": "NanoAttack",
 	"painting.tutorialmod.saw_them.title": "Saw Them",
 	"painting.tutorialmod.saw_them.author": "NanoAttack",
+	"painting.tutorialmod.wanderer.title": "Wanderer",
+	"painting.tutorialmod.wanderer.author": "PlatinumG17",
+
 	"block.tutorialmod.honey_berry_bush": "Honey Berry Bush",
 	"block.tutorialmod.strawberry_crop": "Strawberry Crop",
 	"block.tutorialmod.rice_crop": "Rice Crop",
@@ -86,5 +90,7 @@
 	"tooltip.tutorialmod.kaupen_bow.line1": "Full-draw shots unleash a railgun burst!",
 	"tooltip.tutorialmod.kaupen_bow.line2": "Applies Glowing, Slowness, Weakness, Poison & Wither on full charge.",
 	"sounds.tutorialmod.kaupen_bow_full_charge": "Kaupen Bow fires",
-	"tooltip.tutorialmod.sculkbeam_staff": "Overpowered Weapon that shoots Sonic Booms and gives you multiple positive effects"
+	"tooltip.tutorialmod.sculkbeam_staff": "Overpowered Weapon that shoots Sonic Booms and gives you multiple positive effects",
+	"tooltip.tutorialmod.spectre_staff.line1": "Use: spectral arrow | Sneak-use: summon vexes",
+	"tooltip.tutorialmod.spectre_staff.line2": "Sprint-use: blink through thin walls; shots chill and drain foes"
 }

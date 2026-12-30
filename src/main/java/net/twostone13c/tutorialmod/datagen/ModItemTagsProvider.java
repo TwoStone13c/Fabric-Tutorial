@@ -49,7 +49,8 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 				.add(key(Items.MACE))
 				.add(key(Items.SHEARS))
 				.add(key(ModItems.CHISEL))
-				.add(key(ModItems.SCULKBEAM_STAFF));
+				.add(key(ModItems.SCULKBEAM_STAFF))
+				.add(key(ModItems.SPECTRE_STAFF));
 
 		builder(ItemTags.SWORDS)
 				.add(key(ModItems.FLUORITE_SWORD));

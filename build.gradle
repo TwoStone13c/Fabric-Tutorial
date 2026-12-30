@@ -16,6 +16,13 @@ fabricApi {
 		client = true
 		modId = "tutorialmod"
 	}
+    configureTests {
+        createSourceSet = true
+        modId = "tutorialmod-gametest"
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = providers.gradleProperty("acceptMinecraftEula").map { it.toBoolean() }.getOrElse(false)
+    }
 }
 
 dependencies {

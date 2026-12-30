@@ -33,11 +33,26 @@ modding tutorial series.
 
 ## Building
 
+After reviewing and accepting the [Minecraft EULA](https://aka.ms/MinecraftEULA), build the mod and run its headless
+server tests with:
+
 ```bash
-./gradlew build
+./gradlew build -PacceptMinecraftEula=true
 ```
 
 The compiled mod JAR will be generated in `build/libs/`.
+
+## Running Game Tests
+
+Server-side Fabric GameTests run on a headless Minecraft server, so they do not
+open the game window. To run only those tests, use the same opt-in after accepting the EULA:
+
+```bash
+./gradlew runGameTest -PacceptMinecraftEula=true
+```
+
+The test sources are in `src/gametest/java/`, and results are written under
+`build/`.
 
 ## Running
 

@@ -16,10 +16,7 @@ import net.twostone13c.tutorialmod.datagen.ModCompostablesDataProvider;
 import net.twostone13c.tutorialmod.datagen.ModFuelsDataProvider;
 import net.twostone13c.tutorialmod.datagen.ModJukeboxSongs;
 import net.twostone13c.tutorialmod.food.ModFoods;
-import net.twostone13c.tutorialmod.item.custom.BedrockPickaxeItem;
-import net.twostone13c.tutorialmod.item.custom.ChiselItem;
-import net.twostone13c.tutorialmod.item.custom.KaupenBowItem;
-import net.twostone13c.tutorialmod.item.custom.SculkbeamStaffItem;
+import net.twostone13c.tutorialmod.item.custom.*;
 import org.jspecify.annotations.NonNull;
 
 import java.util.function.Consumer;
@@ -78,6 +75,9 @@ public class ModItems {
 	public static final Item SCULKBEAM_STAFF = registerItem("sculkbeam_staff",
 			properties -> new SculkbeamStaffItem(properties.stacksTo(1)));
 	
+	public static final Item SPECTRE_STAFF = registerItem("spectre_staff",
+			properties -> new SpectreStaffItem(properties.stacksTo(1)));
+
 	public static final Item FLUORITE_HELMET = registerItem("fluorite_helmet",
 			properties -> new Item(properties.humanoidArmor(ModArmorMaterials.FLUORITE_ARMOR_MATERIAL, ArmorType.HELMET)));
 	public static final Item FLUORITE_CHESTPLATE = registerItem("fluorite_chestplate",
