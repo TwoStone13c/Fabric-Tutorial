@@ -1,0 +1,17 @@
+{
+  "gives": {
+    "components": {
+      "minecraft:stored_enchantments": {
+        "tutorialmod:exp_duplicator": 1
+      }
+    },
+    "count": 2,
+    "id": "minecraft:enchanted_book"
+  },
+  "max_uses": 64,
+  "reputation_discount": 5.0,
+  "wants": {
+    "id": "tutorialmod:fluorite"
+  },
+  "xp": 300
+}

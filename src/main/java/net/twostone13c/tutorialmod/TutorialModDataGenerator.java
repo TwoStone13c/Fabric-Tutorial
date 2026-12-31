@@ -5,6 +5,8 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.twostone13c.tutorialmod.datagen.*;
+import net.twostone13c.tutorialmod.datagen.villager.ModVillagerTradeTags;
+import net.twostone13c.tutorialmod.datagen.villager.ModVillagerTrades;
 import net.twostone13c.tutorialmod.enchantment.ModEnchantments;
 
 public class TutorialModDataGenerator implements DataGeneratorEntrypoint {
@@ -25,6 +27,7 @@ public class TutorialModDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(ModPaintingTagsProvider::new);
 		pack.addProvider(ModSoundsProvider::new);
 		pack.addProvider(ModAdvancementsProvider::new);
+		pack.addProvider(ModVillagerTradeTags::new);
 	}
 	
 	@Override
@@ -33,5 +36,6 @@ public class TutorialModDataGenerator implements DataGeneratorEntrypoint {
 		registryBuilder.add(Registries.JUKEBOX_SONG, ModJukeboxSongs::bootstrap);
 		registryBuilder.add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap);
 		registryBuilder.add(Registries.ENCHANTMENT, ModEnchantments::bootstrap);
+		registryBuilder.add(Registries.VILLAGER_TRADE, ModVillagerTrades::bootstrap);
 	}
 }

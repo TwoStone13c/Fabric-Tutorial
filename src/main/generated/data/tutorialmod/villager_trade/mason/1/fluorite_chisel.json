@@ -1,0 +1,11 @@
+{
+  "gives": {
+    "id": "tutorialmod:chisel"
+  },
+  "max_uses": 64,
+  "reputation_discount": 5.0,
+  "wants": {
+    "id": "tutorialmod:fluorite"
+  },
+  "xp": 300
+}

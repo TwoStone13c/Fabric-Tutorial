@@ -1,0 +1,11 @@
+{
+  "gives": {
+    "id": "tutorialmod:fluorite_chestplate"
+  },
+  "max_uses": 64,
+  "reputation_discount": 5.0,
+  "wants": {
+    "id": "minecraft:diamond"
+  },
+  "xp": 300
+}

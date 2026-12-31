@@ -1,0 +1,11 @@
+{
+  "gives": {
+    "id": "tutorialmod:sculkbeam_staff"
+  },
+  "max_uses": 64,
+  "reputation_discount": 5.0,
+  "wants": {
+    "id": "minecraft:echo_shard"
+  },
+  "xp": 300
+}

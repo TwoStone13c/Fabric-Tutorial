@@ -265,6 +265,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.save(output);
 				
+				shaped(RecipeCategory.COMBAT, ModItems.SPECTRE_STAFF)
+						.pattern("O")
+						.pattern("S")
+						.pattern("S")
+						.define('O', Items.SOUL_SAND)
+						.define('S', Items.STICK)
+						.unlockedBy(getHasName(Items.SOUL_SAND), has(Items.SOUL_SAND))
+						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
+						.save(output);
+				
 				FabricBrewingProvider brewingProvider = new ModBrewingProvider(output);
 				brewingProvider.buildRecipes();
 			}
