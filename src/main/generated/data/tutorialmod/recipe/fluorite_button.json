@@ -3,9 +3,12 @@
   "category": "redstone",
   "group": "fluorite",
   "ingredients": [
-    "tutorialmod:fluorite"
+    {
+      "item": "tutorialmod:fluorite"
+    }
   ],
   "result": {
+    "count": 1,
     "id": "tutorialmod:fluorite_button"
   }
 }

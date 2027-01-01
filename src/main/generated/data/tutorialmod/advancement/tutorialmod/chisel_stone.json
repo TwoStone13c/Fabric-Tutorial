@@ -3,21 +3,18 @@
   "criteria": {
     "chisel_stone": {
       "conditions": {
-        "location": {
-          "type": "minecraft:all_of",
-          "terms": [
-            {
-              "type": "minecraft:location_check",
-              "predicate": {}
-            },
-            {
-              "type": "minecraft:match_tool",
-              "predicate": {
-                "items": "tutorialmod:chisel"
-              }
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {}
+          },
+          {
+            "condition": "minecraft:match_tool",
+            "predicate": {
+              "items": "tutorialmod:chisel"
             }
-          ]
-        }
+          }
+        ]
       },
       "trigger": "minecraft:item_used_on_block"
     }
@@ -27,6 +24,7 @@
       "translate": "advancements.tutorialmod.chisel_stone.description"
     },
     "icon": {
+      "count": 1,
       "id": "tutorialmod:chisel"
     },
     "title": {

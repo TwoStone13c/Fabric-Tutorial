@@ -2,18 +2,14 @@ package net.twostone13c.tutorialmod.block;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -24,32 +20,32 @@ import net.twostone13c.tutorialmod.TutorialMod;
 import net.twostone13c.tutorialmod.block.custom.*;
 import org.jspecify.annotations.NonNull;
 
-import java.util.function.Consumer;
+import java.util.List;
 import java.util.function.Function;
 
 public class ModBlocks {
 	public static final Block FLUORITE_BLOCK = registerBlock("fluorite_block",
 			properties -> new Block(properties.strength(4f)
-					.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
+					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
 	public static final Block FLUORITE_STAIRS = registerBlock("fluorite_stairs",
 			properties -> new StairBlock(ModBlocks.FLUORITE_BLOCK.defaultBlockState() ,properties.strength(4f)
-					.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
+					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
 	public static final Block FLUORITE_SLAB = registerBlock("fluorite_slab",
 			properties -> new SlabBlock(properties.strength(4f)
-					.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
+					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
 
 	public static final Block FLUORITE_BUTTON = registerBlock("fluorite_button",
 			properties -> new ButtonBlock(BlockSetType.IRON, 20, properties.strength(4f)
-					.sound(BlockSoundSets.AMETHYST_BLOCK).noCollision()));
+					.sound(SoundType.AMETHYST).noCollission()));
 	public static final Block FLUORITE_PRESSURE_PLATE = registerBlock("fluorite_pressure_plate",
 			properties -> new PressurePlateBlock(BlockSetType.IRON, properties
-					.sound(BlockSoundSets.AMETHYST_BLOCK)
+					.sound(SoundType.AMETHYST)
 					.mapColor(MapColor.COLOR_BLUE)
 					.forceSolidOn()
 					.instrument(NoteBlockInstrument.BASS)
-					.noCollision()
+					.noCollission()
 					.strength(0.5F)
-					.pushReaction(PushReaction.POPPED)));
+					.pushReaction(PushReaction.DESTROY)));
 
 	public static final Block FLUORITE_DOOR = registerBlock("fluorite_door",
 			properties -> new DoorBlock(BlockSetType.IRON, properties.destroyTime(3f)
@@ -61,13 +57,13 @@ public class ModBlocks {
 
 	public static final Block FLUORITE_FENCE = registerBlock("fluorite_fence",
 			properties -> new FenceBlock(properties.strength(4f)
-					.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
+					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
 	public static final Block FLUORITE_FENCE_GATE = registerBlock("fluorite_fence_gate",
 			properties -> new FenceGateBlock(WoodType.ACACIA ,properties.strength(4f)
-					.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
+					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
 	public static final Block FLUORITE_WALL = registerBlock("fluorite_wall",
 			properties -> new WallBlock(properties.strength(4f)
-					.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
+					.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
 
 	public static final Block RAW_FLUORITE_BLOCK = registerBlock("raw_fluorite_block",
 			properties -> new Block(properties.strength(3f)
@@ -75,14 +71,14 @@ public class ModBlocks {
 
 	public static final Block FLUORITE_ORE = registerBlock("fluorite_ore",
 			properties -> new DropExperienceBlock(UniformInt.of(2, 5),
-					properties.strength(3f).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
+					properties.strength(3f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
 	public static final Block FLUORITE_DEEPSLATE_ORE = registerBlock("fluorite_deepslate_ore",
 			properties -> new DropExperienceBlock(UniformInt.of(3, 6),
-					properties.strength(4f).requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE)));
+					properties.strength(4f).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
 
 	public static final Block FLUORITE_NETHER_ORE = registerBlock("fluorite_nether_ore",
 			properties -> new DropExperienceBlock(UniformInt.of(5, 10),
-					properties.strength(3f).requiresCorrectToolForDrops().sound(BlockSoundSets.NETHER_GOLD_ORE)));
+					properties.strength(3f).requiresCorrectToolForDrops().sound(SoundType.NETHER_GOLD_ORE)));
 	public static final Block FLUORITE_END_ORE = registerBlock("fluorite_end_ore",
 			properties -> new DropExperienceBlock(UniformInt.of(10, 15),
 					properties.strength(6f).requiresCorrectToolForDrops()));
@@ -91,13 +87,13 @@ public class ModBlocks {
 			properties -> new Block(properties
 					.strength(4, 6)
 					.requiresCorrectToolForDrops()
-					.sound(BlockSoundSets.DEEPSLATE_BRICKS)));
+					.sound(SoundType.DEEPSLATE_BRICKS)));
 
 	public static final Block MAGIC_BLOCK = registerBlock("magic_block",
 			properties -> new MagicBlock(properties
 					.strength(2f)
 					.requiresCorrectToolForDrops()
-					.sound(BlockSoundSets.AMETHYST_BLOCK)), Component.translatable("tooltip.tutorialmod.magic_block"));
+					.sound(SoundType.AMETHYST)), Component.translatable("tooltip.tutorialmod.magic_block"));
 	
 	public static final Block FLUORITE_LAMP = registerBlock("fluorite_lamp",
 			properties -> new FluoriteLampBlock(properties
@@ -110,88 +106,69 @@ public class ModBlocks {
 	
 	public static final Block STRAWBERRY_CROP = registerBlockWithoutBlockItem("strawberry_crop",
 			properties -> new StrawberryCropBlock(properties
-					.noCollision()
+					.noCollission()
 					.randomTicks()
 					.instabreak()
-					.sound(BlockSoundSets.CROP)
-					.pushReaction(PushReaction.POPPED)));
+					.sound(SoundType.CROP)
+					.pushReaction(PushReaction.DESTROY)));
 
 	public static final Block HONEY_BERRY_BUSH = registerBlockWithoutBlockItem("honey_berry_bush",
 			properties -> new HoneyBerryBushBlock(properties
-					.noCollision()
+					.noCollission()
 					.noOcclusion()
 					.randomTicks()
 					.instabreak()
-					.sound(BlockSoundSets.SWEET_BERRY_BUSH)
-					.pushReaction(PushReaction.POPPED)));
+					.sound(SoundType.SWEET_BERRY_BUSH)
+					.pushReaction(PushReaction.DESTROY)));
 
 	public static final Block RICE_CROP = registerBlockWithoutBlockItem("rice_crop",
 			properties -> new RiceCropBlock(properties
-					.noCollision()
+					.noCollission()
 					.randomTicks()
 					.instabreak()
-					.sound(BlockSoundSets.CROP)
-					.pushReaction(PushReaction.POPPED)));
+					.sound(SoundType.CROP)
+					.pushReaction(PushReaction.DESTROY)));
 	
 	private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function, Component... tooltips) {
-		Block toRegister 
-				= function.apply(BlockBehaviour.Properties.of().setId(
-						ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(
-								TutorialMod.MOD_ID, name
-						))
-		));
+		Block toRegister = function.apply(BlockBehaviour.Properties.of());
 		registerBlockItem(name, toRegister, tooltips);
-		return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(
+		return Registry.register(BuiltInRegistries.BLOCK, ResourceLocation.fromNamespaceAndPath(
 			TutorialMod.MOD_ID, name	
 		), toRegister);
 	}
 	
 	private static void registerBlockItem(String name, Block block, Component... tooltips) {
-		Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, name),
-				new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix()
-						.setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath
-								(TutorialMod.MOD_ID, name)))) {
+		Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(TutorialMod.MOD_ID, name),
+				new BlockItem(block, new Item.Properties()) {
 					@Override
-					public void appendHoverText(@NonNull ItemStack itemStack, @NonNull TooltipContext context, @NonNull TooltipDisplay display,
-					                            @NonNull Consumer<Component> builder, @NonNull TooltipFlag tooltipFlag) {
+					public void appendHoverText(@NonNull ItemStack itemStack, Item.TooltipContext context,
+												@NonNull List<Component> tooltip, @NonNull TooltipFlag tooltipFlag) {
 						for (var component : tooltips)
-							builder.accept(component);
-
-						super.appendHoverText(itemStack, context, display, builder, tooltipFlag);
+							tooltip.add(component);
+						
+						super.appendHoverText(itemStack, context, tooltip, tooltipFlag);
 					}
 				});
 	}
 
 	private static Block registerBlockWithoutBlockItem(String name, Function<BlockBehaviour.Properties, Block> function) {
-		Block toRegister
-				= function.apply(BlockBehaviour.Properties.of().setId(
-				ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(
-						TutorialMod.MOD_ID, name
-				))
-		));
-		return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(
+		Block toRegister = function.apply(BlockBehaviour.Properties.of());
+		return Registry.register(BuiltInRegistries.BLOCK, ResourceLocation.fromNamespaceAndPath(
 				TutorialMod.MOD_ID, name
 		), toRegister);
 	}
 	
 	private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
-		Block toRegister
-				= function.apply(BlockBehaviour.Properties.of().setId(
-				ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(
-						TutorialMod.MOD_ID, name
-				))
-		));
+		Block toRegister = function.apply(BlockBehaviour.Properties.of());
 		registerBlockItem(name, toRegister);
-		return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(
+		return Registry.register(BuiltInRegistries.BLOCK, ResourceLocation.fromNamespaceAndPath(
 				TutorialMod.MOD_ID, name
 		), toRegister);
 	}
 
 	private static void registerBlockItem(String name, Block block) {
-		Registry.register(BuiltInRegistries.ITEM, Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, name),
-				new BlockItem(block, new Item.Properties().useBlockDescriptionPrefix()
-						.setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath
-								(TutorialMod.MOD_ID, name)))));
+		Registry.register(BuiltInRegistries.ITEM, ResourceLocation.fromNamespaceAndPath(TutorialMod.MOD_ID, name),
+				new BlockItem(block, new Item.Properties()));
 	}
 	
 	public static void registerModBlocks() {

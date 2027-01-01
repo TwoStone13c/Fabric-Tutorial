@@ -20,12 +20,13 @@ public class HoneyBerryBushBlock extends SweetBerryBushBlock {
 	}
 
 	@Override
-	protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+	public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
 		return new ItemStack(ModItems.HONEY_BERRIES);
 	}
 
 	@Override
-	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
+											   BlockHitResult hitResult) {
 		int age = state.getValue(AGE);
 		boolean isGrown = age == MAX_AGE;
 

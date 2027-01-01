@@ -3,7 +3,9 @@
   "category": "building",
   "group": "fluorite",
   "key": {
-    "#": "tutorialmod:fluorite_block"
+    "#": {
+      "item": "tutorialmod:fluorite_block"
+    }
   },
   "pattern": [
     "#  ",

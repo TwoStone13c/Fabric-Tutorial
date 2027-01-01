@@ -3,28 +3,34 @@
   "criteria": {
     "berries": {
       "conditions": {
-        "location": {
-          "type": "minecraft:match_block",
-          "blocks": "tutorialmod:honey_berry_bush"
-        }
+        "location": [
+          {
+            "block": "tutorialmod:honey_berry_bush",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
       },
       "trigger": "minecraft:placed_block"
     },
     "rice": {
       "conditions": {
-        "location": {
-          "type": "minecraft:match_block",
-          "blocks": "tutorialmod:rice_crop"
-        }
+        "location": [
+          {
+            "block": "tutorialmod:rice_crop",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
       },
       "trigger": "minecraft:placed_block"
     },
     "strawberry": {
       "conditions": {
-        "location": {
-          "type": "minecraft:match_block",
-          "blocks": "tutorialmod:strawberry_crop"
-        }
+        "location": [
+          {
+            "block": "tutorialmod:strawberry_crop",
+            "condition": "minecraft:block_state_property"
+          }
+        ]
       },
       "trigger": "minecraft:placed_block"
     }
@@ -34,6 +40,7 @@
       "translate": "advancements.tutorialmod.plant_custom.description"
     },
     "icon": {
+      "count": 1,
       "id": "tutorialmod:rice_shoot"
     },
     "title": {

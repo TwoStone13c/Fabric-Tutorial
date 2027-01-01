@@ -2,17 +2,16 @@ package net.twostone13c.tutorialmod.item.custom;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Vex;
@@ -20,7 +19,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -29,7 +27,6 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.Comparator;
 import java.util.List;
-import java.util.function.Consumer;
 
 public class SpectreStaffItem extends Item {
 	public static final String SPECTRE_VEX_TAG = "tutorialmod.spectre_staff_vex";
@@ -41,11 +38,11 @@ public class SpectreStaffItem extends Item {
 	}
 	
 	@Override
-	public @NonNull InteractionResult use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
+	public @NonNull InteractionResultHolder<ItemStack> use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
 		if (level instanceof ServerLevel serverLevel) {
 			useAbility(serverLevel, player, hand);
 		}
-		return InteractionResult.SUCCESS;
+		return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
 	}
 	
 	@Override
@@ -58,7 +55,7 @@ public class SpectreStaffItem extends Item {
 	
 	private static void useAbility(ServerLevel level, Player player, InteractionHand hand) {
 		ItemStack staff = player.getItemInHand(hand);
-		if (player.getCooldowns().isOnCooldown(staff)) {
+		if (player.getCooldowns().isOnCooldown(staff.getItem())) {
 			return;
 		}
 		
@@ -102,8 +99,8 @@ public class SpectreStaffItem extends Item {
 		level.playSound(null, player.getX(), player.getY(), player.getZ(),
 				SoundEvents.EVOKER_CAST_SPELL, SoundSource.PLAYERS, 0.8F, 0.7F);
 		
-		if (target != null && target.hurtServer(level, level.damageSources().sonicBoom(player), 10000000000.0F)) {
-			target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 100, 1));
+		if (target != null && target.hurt(level.damageSources().sonicBoom(player), 10000000000.0F)) {
+			target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
 			target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
 			target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
 			player.heal(10000000000000.0F);
@@ -119,9 +116,10 @@ public class SpectreStaffItem extends Item {
 		Vec3 look = player.getLookAngle().normalize();
 		Vec3 side = new Vec3(-look.z, 0.0, look.x).normalize();
 		for (int i = 0; i < 2; i++) {
-			Vex vex = (Vex) BuiltInRegistries.ENTITY_TYPE
-					.getValue(Identifier.fromNamespaceAndPath("minecraft", "vex"))
-					.create(level, EntitySpawnReason.MOB_SUMMONED);
+			Vex vex = EntityType.VEX.create(level);
+			if (vex == null) {
+				continue;
+			}
 			Vec3 spawn = player.position().add(look.scale(1.0)).add(side.scale(i == 0 ? -0.8 : 0.8)).add(0.0, 1.0, 0.0);
 			vex.setPos(spawn.x, spawn.y, spawn.z);
 			vex.setYRot(player.getYRot());
@@ -154,7 +152,7 @@ public class SpectreStaffItem extends Item {
 		if (destination != null) {
 			player.teleportTo(destination.x, destination.y, destination.z);
 			player.setDeltaMovement(Vec3.ZERO);
-			player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 10, 4, false, false));
+			player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 10, 4, false, false));
 			player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 20, 0, false, false));
 			level.sendParticles(ParticleTypes.LARGE_SMOKE, origin.x, origin.y + 1.0, origin.z,
 					18, 0.35, 0.55, 0.35, 0.04);
@@ -166,11 +164,11 @@ public class SpectreStaffItem extends Item {
 	}
 	
 	@Override
-	public void appendHoverText(@NonNull ItemStack stack, @NonNull TooltipContext context,
-								@NonNull TooltipDisplay display, @NonNull Consumer<Component> tooltipAdder,
+	public void appendHoverText(@NonNull ItemStack stack, Item.TooltipContext context,
+								@NonNull List<Component> tooltip,
 								@NonNull TooltipFlag flag) {
-		tooltipAdder.accept(Component.translatable("tooltip.tutorialmod.spectre_staff.line1").withStyle(ChatFormatting.AQUA));
-		tooltipAdder.accept(Component.translatable("tooltip.tutorialmod.spectre_staff.line2").withStyle(ChatFormatting.GRAY));
-		super.appendHoverText(stack, context, display, tooltipAdder, flag);
+		tooltip.add(Component.translatable("tooltip.tutorialmod.spectre_staff.line1").withStyle(ChatFormatting.AQUA));
+		tooltip.add(Component.translatable("tooltip.tutorialmod.spectre_staff.line2").withStyle(ChatFormatting.GRAY));
+		super.appendHoverText(stack, context, tooltip, flag);
 	}
 }

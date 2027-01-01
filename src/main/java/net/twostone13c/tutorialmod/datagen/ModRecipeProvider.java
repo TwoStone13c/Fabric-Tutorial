@@ -1,68 +1,77 @@
 package net.twostone13c.tutorialmod.datagen;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricBrewingProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeProvider;
-import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.data.recipes.*;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.twostone13c.tutorialmod.block.ModBlocks;
 import net.twostone13c.tutorialmod.item.ModItems;
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class ModRecipeProvider extends FabricRecipeProvider {
-	public ModRecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+	public ModRecipeProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
 		super(output, registriesFuture);
 	}
 
 	@Override
-	protected @NonNull RecipeProvider createRecipeProvider(HolderLookup.@NonNull Provider registries,
-														   @NonNull BootstrapContext<Recipe<?>> recipes,
-														   @NonNull BootstrapContext<Advancement> advancements) {
-		return new RecipeProvider(recipes, advancements) {
+	public void buildRecipes(RecipeOutput output) {
+		RecipeOutput delegate = output;
+		output = new RecipeOutput() {
 			@Override
-			public void buildRecipes() {
+			public void accept(ResourceLocation recipeId, Recipe<?> recipe, @Nullable AdvancementHolder advancement) {
+				delegate.accept(recipeId, recipe, withoutRecipeUnlockCriterion(advancement));
+			}
+
+			@Override
+			public Advancement.Builder advancement() {
+				return delegate.advancement();
+			}
+		};
+
 				List<ItemLike> FLUORITE_SMELTABLES = List.of(
 						ModItems.RAW_FLUORITE, ModBlocks.FLUORITE_ORE,
 						ModBlocks.FLUORITE_DEEPSLATE_ORE, ModBlocks.FLUORITE_END_ORE,
 						ModBlocks.FLUORITE_NETHER_ORE
 				);
-				
-				oreSmelting(
-						FLUORITE_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.BLOCKS,
+		
+		RecipeProvider.oreSmelting(output,
+				FLUORITE_SMELTABLES, RecipeCategory.MISC,
 						ModItems.FLUORITE, 5, 150, "fluorite"
 				);
-				oreBlasting(
-						FLUORITE_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.BLOCKS,
+		RecipeProvider.oreBlasting(output,
+				FLUORITE_SMELTABLES, RecipeCategory.MISC,
 						ModItems.FLUORITE, 2.5f, 75, "fluorite"
 				);
-				
-				nineBlockStorageRecipes(
+		
+		RecipeProvider.nineBlockStorageRecipes(output,
 						RecipeCategory.MISC, ModItems.FLUORITE, RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_BLOCK
 				);
-				nineBlockStorageRecipes(
+		RecipeProvider.nineBlockStorageRecipes(output,
 						RecipeCategory.MISC, ModItems.RAW_FLUORITE, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RAW_FLUORITE_BLOCK
 				);
-				
-				shapeless(RecipeCategory.MISC, ModItems.FLUORITE, 4)
+		
+		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FLUORITE, 4)
 						.requires(ModItems.FLUORITE)
 						.requires(Items.STICK)
 						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.group("fluorite")
 						.save(output, "fluorite_quadrupler");
-
-				shaped(RecipeCategory.TOOLS, ModItems.CHISEL)
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.CHISEL)
 						.pattern("F")
 						.pattern("I")
 						.pattern("S")
@@ -74,31 +83,31 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.group("fluorite")
 						.save(output);
-
-				shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_BRICKS, 4)
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_BRICKS, 4)
 						.pattern("FF")
 						.pattern("FF")
 						.define('F', ModBlocks.FLUORITE_BLOCK)
 						.unlockedBy(getHasName(ModBlocks.FLUORITE_BLOCK), has(ModBlocks.FLUORITE_BLOCK))
 						.save(output);
-
-				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_BRICKS, ModBlocks.FLUORITE_BLOCK);
+		
+		RecipeProvider.stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_BRICKS, ModBlocks.FLUORITE_BLOCK);
 
 				stairBuilder(ModBlocks.FLUORITE_STAIRS, Ingredient.of(ModBlocks.FLUORITE_BLOCK))
 						.unlockedBy(getHasName(ModBlocks.FLUORITE_BLOCK), has(ModBlocks.FLUORITE_BLOCK))
 						.group("fluorite")
 						.save(output);
-
-				slab(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_SLAB, ModBlocks.FLUORITE_BLOCK);
+		
+		RecipeProvider.slab(output, RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_SLAB, ModBlocks.FLUORITE_BLOCK);
 
 				buttonBuilder(ModBlocks.FLUORITE_BUTTON, Ingredient.of(ModItems.FLUORITE))
 						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
 						.group("fluorite")
 						.save(output);
-
-				pressurePlate(ModBlocks.FLUORITE_PRESSURE_PLATE, ModItems.FLUORITE);
-
-				shaped(RecipeCategory.TOOLS, ModItems.OBSIDIAN_PICKAXE)
+		
+		RecipeProvider.pressurePlate(output, ModBlocks.FLUORITE_PRESSURE_PLATE, ModItems.FLUORITE);
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.OBSIDIAN_PICKAXE)
 						.pattern("OOO")
 						.pattern(" S ")
 						.pattern(" S ")
@@ -107,8 +116,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.OBSIDIAN), has(Items.OBSIDIAN))
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.save(output);
-
-				shaped(RecipeCategory.TOOLS, ModItems.BEDROCK_PICKAXE)
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.BEDROCK_PICKAXE)
 						.pattern("BBB")
 						.pattern(" S ")
 						.pattern(" S ")
@@ -117,9 +126,9 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.BEDROCK), has(Items.BEDROCK))
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.save(output);
-
-				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_STAIRS, ModBlocks.FLUORITE_BLOCK);
-				stonecutterResultFromBase(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_SLAB, ModBlocks.FLUORITE_BLOCK);
+		
+		RecipeProvider.stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_STAIRS, ModBlocks.FLUORITE_BLOCK);
+		RecipeProvider.stonecutterResultFromBase(output, RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_SLAB, ModBlocks.FLUORITE_BLOCK);
 
 				fenceBuilder(ModBlocks.FLUORITE_FENCE, Ingredient.of(ModItems.FLUORITE))
 						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
@@ -132,8 +141,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.group("fluorite")
 						.save(output);
-
-				wall(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_WALL, ModBlocks.FLUORITE_BLOCK);
+		
+		RecipeProvider.wall(output, RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLUORITE_WALL, ModBlocks.FLUORITE_BLOCK);
 
 				doorBuilder(ModBlocks.FLUORITE_DOOR, Ingredient.of(ModItems.FLUORITE))
 						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
@@ -143,8 +152,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
 						.group("fluorite")
 						.save(output);
-
-				shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_SWORD)
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_SWORD)
 						.pattern("F")
 						.pattern("F")
 						.pattern("S")
@@ -154,8 +163,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.group("fluorite")
 						.save(output);
-
-				shaped(RecipeCategory.TOOLS, ModItems.FLUORITE_PICKAXE)
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FLUORITE_PICKAXE)
 						.pattern("FFF")
 						.pattern(" S ")
 						.pattern(" S ")
@@ -165,8 +174,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.group("fluorite")
 						.save(output);
-
-				shaped(RecipeCategory.TOOLS, ModItems.FLUORITE_SHOVEL)
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FLUORITE_SHOVEL)
 						.pattern("F")
 						.pattern("S")
 						.pattern("S")
@@ -176,8 +185,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.group("fluorite")
 						.save(output);
-
-				shaped(RecipeCategory.TOOLS, ModItems.FLUORITE_AXE)
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FLUORITE_AXE)
 						.pattern("FF")
 						.pattern("SF")
 						.pattern("S ")
@@ -187,8 +196,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.group("fluorite")
 						.save(output);
-
-				shaped(RecipeCategory.TOOLS, ModItems.FLUORITE_HOE)
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.FLUORITE_HOE)
 						.pattern("FF")
 						.pattern("S ")
 						.pattern("S ")
@@ -198,8 +207,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.group("fluorite")
 						.save(output);
-
-				shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_SPEAR)
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_SPEAR)
 						.pattern("  F")
 						.pattern(" S ")
 						.pattern("S  ")
@@ -209,17 +218,17 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.group("fluorite")
 						.save(output);
-				
-				
-				shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_HELMET)
+		
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_HELMET)
 						.pattern("FFF")
 						.pattern("F F")
 						.define('F', ModItems.FLUORITE)
 						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
 						.group("fluorite")
 						.save(output);
-				
-				shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_CHESTPLATE)
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_CHESTPLATE)
 						.pattern("F F")
 						.pattern("FFF")
 						.pattern("FFF")
@@ -227,8 +236,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
 						.group("fluorite")
 						.save(output);
-				
-				shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_LEGGINGS)
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_LEGGINGS)
 						.pattern("FFF")
 						.pattern("F F")
 						.pattern("F F")
@@ -236,16 +245,16 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
 						.group("fluorite")
 						.save(output);
-				
-				shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_BOOTS)
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.FLUORITE_BOOTS)
 						.pattern("F F")
 						.pattern("F F")
 						.define('F', ModItems.FLUORITE)
 						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
 						.group("fluorite")
 						.save(output);
-				
-				shaped(RecipeCategory.COMBAT, ModItems.KAUPEN_BOW)
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.KAUPEN_BOW)
 						.pattern("F")
 						.pattern("B")
 						.pattern("F")
@@ -254,8 +263,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(ModItems.FLUORITE), has(ModItems.FLUORITE))
 						.unlockedBy(getHasName(Items.BOW), has(Items.BOW))
 						.save(output);
-				
-				shaped(RecipeCategory.COMBAT, ModItems.SCULKBEAM_STAFF)
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.SCULKBEAM_STAFF)
 						.pattern(" E ")
 						.pattern("ESE")
 						.pattern(" S ")
@@ -264,8 +273,8 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.ECHO_SHARD), has(Items.ECHO_SHARD))
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.save(output);
-				
-				shaped(RecipeCategory.COMBAT, ModItems.SPECTRE_STAFF)
+		
+		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.SPECTRE_STAFF)
 						.pattern("O")
 						.pattern("S")
 						.pattern("S")
@@ -274,15 +283,31 @@ public class ModRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(Items.SOUL_SAND), has(Items.SOUL_SAND))
 						.unlockedBy(getHasName(Items.STICK), has(Items.STICK))
 						.save(output);
-				
-				FabricBrewingProvider brewingProvider = new ModBrewingProvider(output);
-				brewingProvider.buildRecipes();
-			}
-		};
+		
 	}
-
-	@Override
-	public @NonNull String getName() {
-		return "Tutorialmod Recipes";
+	
+	private static @Nullable AdvancementHolder withoutRecipeUnlockCriterion(@Nullable AdvancementHolder holder) {
+		if (holder == null || !holder.value().criteria().containsKey("has_the_recipe")) {
+			return holder;
+		}
+		
+		Advancement original = holder.value();
+		var criteria = new LinkedHashMap<>(original.criteria());
+		criteria.remove("has_the_recipe");
+		if (criteria.isEmpty()) {
+			return null;
+		}
+		
+		List<List<String>> requirements = new ArrayList<>();
+		for (List<String> requirement : original.requirements().requirements()) {
+			List<String> remaining = requirement.stream().filter(name -> !name.equals("has_the_recipe")).toList();
+			if (!remaining.isEmpty()) {
+				requirements.add(remaining);
+			}
+		}
+		
+		Advancement fixed = new Advancement(original.parent(), original.display(), original.rewards(), criteria,
+				new AdvancementRequirements(requirements), original.sendsTelemetryEvent());
+		return new AdvancementHolder(holder.id(), fixed);
 	}
 }

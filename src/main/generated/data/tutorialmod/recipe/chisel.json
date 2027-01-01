@@ -3,9 +3,15 @@
   "category": "equipment",
   "group": "fluorite",
   "key": {
-    "F": "tutorialmod:fluorite",
-    "I": "minecraft:iron_ingot",
-    "S": "minecraft:stick"
+    "F": {
+      "item": "tutorialmod:fluorite"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
   "pattern": [
     "F",
@@ -13,6 +19,7 @@
     "S"
   ],
   "result": {
+    "count": 1,
     "id": "tutorialmod:chisel"
   }
 }

@@ -2,7 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": "tutorialmod:fluorite_block"
+    "#": {
+      "item": "tutorialmod:fluorite_block"
+    }
   },
   "pattern": [
     "###"

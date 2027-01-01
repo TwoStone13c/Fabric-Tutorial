@@ -18,6 +18,9 @@
 		"main": [
 			"net.twostone13c.tutorialmod.TutorialMod"
 		],
+      "client": [
+        "net.twostone13c.tutorialmod.TutorialModClient"
+      ],
 		"fabric-datagen": [
 			"net.twostone13c.tutorialmod.TutorialModDataGenerator"
 		]
@@ -27,8 +30,8 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "~26.4",
-		"java": ">=25",
+      "minecraft": "~1.21.1",
+      "java": ">=21",
 		"fabric-api": "*"
 	}
 }

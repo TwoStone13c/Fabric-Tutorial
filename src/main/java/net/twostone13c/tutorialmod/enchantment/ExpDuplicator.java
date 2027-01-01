@@ -32,6 +32,14 @@ public final class ExpDuplicator {
 		return grantExperience(level, context.player(), context.tool(), experience);
 	}
 	
+	public static void beginMiningContext(Player player, ItemStack tool) {
+		MINING_CONTEXT.set(new MiningContext(player, tool));
+	}
+	
+	public static void endMiningContext() {
+		MINING_CONTEXT.remove();
+	}
+
 	public static void withMiningContext(@Nullable Player player, ItemStack tool, Runnable action) {
 		MiningContext previous = MINING_CONTEXT.get();
 		if (player == null) {
@@ -39,7 +47,6 @@ public final class ExpDuplicator {
 		} else {
 			MINING_CONTEXT.set(new MiningContext(player, tool));
 		}
-		
 		try {
 			action.run();
 		} finally {

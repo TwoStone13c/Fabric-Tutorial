@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(LivingEntity.class)
 public abstract class MobExperienceMixin {
-	@WrapOperation(method = "dropExperience(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;)V",
+	@WrapOperation(method = "dropExperience(Lnet/minecraft/world/entity/Entity;)V",
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/ExperienceOrb;award(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/phys/Vec3;I)V"))
 	private void tutorialmod$grantMobExperience(ServerLevel serverLevel, Vec3 position, int experience,
 												Operation<Void> original, @Local(argsOnly = true) Entity source) {

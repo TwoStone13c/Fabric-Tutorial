@@ -82,6 +82,11 @@
 	"subtitles.tutorialmod.bar_brawl": "Bar Brawl Playing",
 	"effect.tutorialmod.stinky": "Stinky",
 	"effect.tutorialmod.stinky.description": "Causes entities around you to take damage",
+  "tag.item.tutorialmod.enchantable.exp_duplicator": "Exp Duplicator Enchantable",
+  "tag.item.tutorialmod.transformable_items": "Transformable Items",
+  "tag.item.tutorialmod.obsidian_tool_materials": "Obsidian Tool Materials",
+  "tag.item.tutorialmod.fluorite_repair": "Fluorite Repair Materials",
+  "tag.item.tutorialmod.bedrock_tool_materials": "Bedrock Tool Materials",
 
     "tooltip.tutorialmod.chisel": "Press §eShift§r for more Information!",
     "tooltip.tutorialmod.chisel.shift_down": "Chisels Blocks into other Blocks",

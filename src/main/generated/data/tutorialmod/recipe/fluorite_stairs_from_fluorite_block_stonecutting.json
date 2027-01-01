@@ -1,7 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": "tutorialmod:fluorite_block",
-  "result": {
-    "id": "tutorialmod:fluorite_stairs"
-  }
-}

@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:block/cross",
+  "parent": "minecraft:block/crop",
   "textures": {
-    "cross": "tutorialmod:block/honey_berry_bush_stage1"
+    "crop": "tutorialmod:block/honey_berry_bush_stage1"
   }
 }

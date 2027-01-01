@@ -3,8 +3,12 @@
   "category": "equipment",
   "group": "fluorite",
   "key": {
-    "F": "tutorialmod:fluorite",
-    "S": "minecraft:stick"
+    "F": {
+      "item": "tutorialmod:fluorite"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
   "pattern": [
     "F",
@@ -12,6 +16,7 @@
     "S"
   ],
   "result": {
+    "count": 1,
     "id": "tutorialmod:fluorite_shovel"
   }
 }

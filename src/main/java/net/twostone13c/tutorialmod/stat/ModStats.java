@@ -2,7 +2,7 @@ package net.twostone13c.tutorialmod.stat;
 
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.stats.Stat;
 import net.minecraft.stats.StatFormatter;
 import net.minecraft.stats.Stats;
@@ -12,8 +12,8 @@ public class ModStats {
 	public static final Stat<?> CHISEL_USED_STAT = makeCustomStat("chisel_used");
 	
 	private static Stat<?> makeCustomStat(String key) {
-		Identifier identifier = Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, key);
-		Identifier newStat = Registry.register(BuiltInRegistries.CUSTOM_STAT, key, identifier);
+		ResourceLocation identifier = ResourceLocation.fromNamespaceAndPath(TutorialMod.MOD_ID, key);
+		ResourceLocation newStat = Registry.register(BuiltInRegistries.CUSTOM_STAT, key, identifier);
 		
 		return Stats.CUSTOM.get(newStat, StatFormatter.DEFAULT);
 	}

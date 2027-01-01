@@ -2,16 +2,17 @@ package net.twostone13c.tutorialmod.item.custom;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.Tier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jspecify.annotations.NonNull;
 
-public class BedrockPickaxeItem extends Item {
-	public BedrockPickaxeItem(Properties properties) {
-		super(properties);
+public class BedrockPickaxeItem extends PickaxeItem {
+	public BedrockPickaxeItem(Tier tier, Properties properties) {
+		super(tier, properties);
 	}
 
 	@Override

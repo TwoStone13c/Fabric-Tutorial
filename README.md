@@ -1,6 +1,6 @@
 # Tutorial Mod
 
-A Minecraft 26.4 Fabric tutorial mod featuring custom fluorite materials, ores,
+A Minecraft 1.21.1 Fabric tutorial mod featuring custom fluorite materials, ores,
 blocks, a chisel, and a magical block. This project follows Kaupenjoe's Fabric
 modding tutorial series.
 
@@ -26,10 +26,10 @@ modding tutorial series.
 
 ## Requirements
 
-- Java 25
-- Minecraft 26.4
+- Java 21
+- Minecraft 1.21.1
 - Fabric Loader 0.20.1 or newer
-- Fabric API 0.169.4+26.4 or newer
+- Fabric API 0.116.19+1.21.1 or newer
 
 ## Building
 

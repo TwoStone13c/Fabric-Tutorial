@@ -2,7 +2,7 @@ package net.twostone13c.tutorialmod.datagen;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.damagesource.DamageEffects;
 import net.minecraft.world.damagesource.DamageSource;
@@ -14,7 +14,7 @@ import org.jspecify.annotations.Nullable;
 
 public class ModDamageTypes {
 	public static final ResourceKey<DamageType> STINKY = ResourceKey.create(Registries.DAMAGE_TYPE,
-			Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, "stinky"));
+			ResourceLocation.fromNamespaceAndPath(TutorialMod.MOD_ID, "stinky"));
 	
 	public static void bootstrap(BootstrapContext<DamageType> context) {
 		context.register(STINKY, new DamageType("stinky", 0.1f, DamageEffects.HURT));

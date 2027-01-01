@@ -1,7 +1,7 @@
 package net.twostone13c.tutorialmod.tags;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -15,7 +15,7 @@ public class ModTags {
 		public static final TagKey<Block> INCORRECT_FOR_FLUORITE_TOOL = createTag("incorrect_for_fluorite_tool");
 
 		private static TagKey<Block> createTag(String name) {
-			return TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, name));
+			return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(TutorialMod.MOD_ID, name));
 		}
 	}
 
@@ -27,7 +27,7 @@ public class ModTags {
 		public static final TagKey<Item> EXP_DUPLICATOR_ENCHANTABLE = createTag("enchantable/exp_duplicator");
 
 		private static TagKey<Item> createTag(String name) {
-			return TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, name));
+			return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(TutorialMod.MOD_ID, name));
 		}
 	}
 }

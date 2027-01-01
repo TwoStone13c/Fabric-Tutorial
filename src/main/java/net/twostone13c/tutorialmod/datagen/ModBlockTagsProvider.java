@@ -1,7 +1,7 @@
 package net.twostone13c.tutorialmod.datagen;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
@@ -13,17 +13,16 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
-public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
-
+public class ModBlockTagsProvider extends FabricTagProvider.BlockTagProvider {
 	
 	
-	public ModBlockTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
+	public ModBlockTagsProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
 		super(output, registryLookupFuture);
 	}
 
 	@Override
 	protected void addTags(HolderLookup.@NonNull Provider registries) {
-		builder(BlockTags.MINEABLE_WITH_PICKAXE)
+		getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_PICKAXE)
 				.add(key(ModBlocks.FLUORITE_BLOCK))
 				.add(key(ModBlocks.RAW_FLUORITE_BLOCK))
 				.add(key(ModBlocks.FLUORITE_ORE))
@@ -40,8 +39,8 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 				.add(key(ModBlocks.FLUORITE_DOOR))
 				.add(key(ModBlocks.FLUORITE_TRAPDOOR))
 				.add(key(ModBlocks.PEDESTAL_BLOCK));
-
-		builder(BlockTags.NEEDS_IRON_TOOL)
+		
+		getOrCreateTagBuilder(BlockTags.NEEDS_IRON_TOOL)
 				.add(key(ModBlocks.FLUORITE_ORE))
 				.add(key(ModBlocks.FLUORITE_DEEPSLATE_ORE))
 				.add(key(ModBlocks.RAW_FLUORITE_BLOCK))
@@ -49,51 +48,51 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 				.add(key(ModBlocks.FLUORITE_NETHER_ORE))
 				.add(key(ModBlocks.FLUORITE_BRICKS))
 				.add(key(ModBlocks.MAGIC_BLOCK));
-
-		builder(BlockTags.NEEDS_DIAMOND_TOOL)
+		
+		getOrCreateTagBuilder(BlockTags.NEEDS_DIAMOND_TOOL)
 				.add(key(ModBlocks.FLUORITE_END_ORE));
-
-		builder(ModTags.Blocks.INCORRECT_FOR_OBSIDIAN_TOOL)
+		
+		getOrCreateTagBuilder(ModTags.Blocks.INCORRECT_FOR_OBSIDIAN_TOOL)
 				.addOptionalTag(BlockTags.INCORRECT_FOR_DIAMOND_TOOL);
-
-		builder(ModTags.Blocks.INCORRECT_FOR_BEDROCK_TOOL)
+		
+		getOrCreateTagBuilder(ModTags.Blocks.INCORRECT_FOR_BEDROCK_TOOL)
 				.addOptionalTag(BlockTags.INCORRECT_FOR_DIAMOND_TOOL);
-
-		builder(ModTags.Blocks.NEEDS_FLUORITE_TOOL)
+		
+		getOrCreateTagBuilder(ModTags.Blocks.NEEDS_FLUORITE_TOOL)
 				.add(key(ModBlocks.MAGIC_BLOCK))
 				.addTag(BlockTags.NEEDS_IRON_TOOL);
-
-		builder(ModTags.Blocks.INCORRECT_FOR_FLUORITE_TOOL)
+		
+		getOrCreateTagBuilder(ModTags.Blocks.INCORRECT_FOR_FLUORITE_TOOL)
 				.addOptionalTag(BlockTags.INCORRECT_FOR_DIAMOND_TOOL);
-
-		builder(BlockTags.STAIRS)
+		
+		getOrCreateTagBuilder(BlockTags.STAIRS)
 				.add(key(ModBlocks.FLUORITE_STAIRS));
-
-		builder(BlockTags.SLABS)
+		
+		getOrCreateTagBuilder(BlockTags.SLABS)
 				.add(key(ModBlocks.FLUORITE_SLAB));
-
-		builder(BlockTags.PRESSURE_PLATES)
+		
+		getOrCreateTagBuilder(BlockTags.PRESSURE_PLATES)
 				.add(key(ModBlocks.FLUORITE_PRESSURE_PLATE));
-
-		builder(BlockTags.BUTTONS)
+		
+		getOrCreateTagBuilder(BlockTags.BUTTONS)
 				.add(key(ModBlocks.FLUORITE_BUTTON));
-
-		builder(BlockTags.FENCES)
+		
+		getOrCreateTagBuilder(BlockTags.FENCES)
 				.add(key(ModBlocks.FLUORITE_FENCE));
-
-		builder(BlockTags.FENCE_GATES)
+		
+		getOrCreateTagBuilder(BlockTags.FENCE_GATES)
 				.add(key(ModBlocks.FLUORITE_FENCE_GATE));
-
-		builder(BlockTags.WALLS)
+		
+		getOrCreateTagBuilder(BlockTags.WALLS)
 				.add(key(ModBlocks.FLUORITE_WALL));
-
-		builder(BlockTags.DOORS)
+		
+		getOrCreateTagBuilder(BlockTags.DOORS)
 				.add(key(ModBlocks.FLUORITE_DOOR));
-
-		builder(BlockTags.TRAPDOORS)
+		
+		getOrCreateTagBuilder(BlockTags.TRAPDOORS)
 				.add(key(ModBlocks.FLUORITE_TRAPDOOR));
 		
-		builder(BlockTags.CROPS)
+		getOrCreateTagBuilder(BlockTags.CROPS)
 				.add(key(ModBlocks.STRAWBERRY_CROP));
 	}
 

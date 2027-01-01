@@ -1,9 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
+  "category": "misc",
   "group": "fluorite",
   "key": {
-    "#": "minecraft:stick",
-    "W": "tutorialmod:fluorite"
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "item": "tutorialmod:fluorite"
+    }
   },
   "pattern": [
     "W#W",

@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.twostone13c.tutorialmod.TutorialMod;
 
 import java.util.function.UnaryOperator;
@@ -16,7 +16,7 @@ public class ModDataComponents {
 					.networkSynchronized(BlockPos.STREAM_CODEC));
 	
 	private static <T>DataComponentType<T> register(String name, UnaryOperator<DataComponentType.Builder<T>> builderOperator) {
-		return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Identifier.fromNamespaceAndPath(
+		return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, ResourceLocation.fromNamespaceAndPath(
 				TutorialMod.MOD_ID, name
 		), builderOperator.apply(DataComponentType.builder()).build());
 	}

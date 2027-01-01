@@ -14,7 +14,7 @@ public abstract class SpectreVexAllianceMixin {
 	@Inject(method = "isAlliedTo(Lnet/minecraft/world/entity/Entity;)Z", at = @At("HEAD"), cancellable = true)
 	private void tutorialmod$alliedSpectreVexWithPlayers(Entity other, CallbackInfoReturnable<Boolean> cir) {
 		Entity entity = (Entity) (Object) this;
-		if (entity instanceof Vex && entity.entityTags().contains(SpectreStaffItem.SPECTRE_VEX_TAG)
+		if (entity instanceof Vex && entity.getTags().contains(SpectreStaffItem.SPECTRE_VEX_TAG)
 				&& other instanceof Player) {
 			cir.setReturnValue(true);
 		}

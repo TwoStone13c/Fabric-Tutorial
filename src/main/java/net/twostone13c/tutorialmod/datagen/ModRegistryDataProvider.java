@@ -1,6 +1,6 @@
 package net.twostone13c.tutorialmod.datagen;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -8,7 +8,7 @@ import net.minecraft.core.registries.Registries;
 import java.util.concurrent.CompletableFuture;
 
 public class ModRegistryDataProvider extends FabricDynamicRegistryProvider {
-	public ModRegistryDataProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+	public ModRegistryDataProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
 		super(output, registriesFuture);
 	}
 	
@@ -18,7 +18,6 @@ public class ModRegistryDataProvider extends FabricDynamicRegistryProvider {
 		entries.addAll(registries.lookupOrThrow(Registries.JUKEBOX_SONG));
 		entries.addAll(registries.lookupOrThrow(Registries.DAMAGE_TYPE));
 		entries.addAll(registries.lookupOrThrow(Registries.ENCHANTMENT));
-		entries.addAll(registries.lookupOrThrow(Registries.VILLAGER_TRADE));
 	}
 	
 	@Override

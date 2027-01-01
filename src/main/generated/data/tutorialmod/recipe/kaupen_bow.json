@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "B": "minecraft:bow",
-    "F": "tutorialmod:fluorite"
+    "B": {
+      "item": "minecraft:bow"
+    },
+    "F": {
+      "item": "tutorialmod:fluorite"
+    }
   },
   "pattern": [
     "F",
@@ -11,6 +15,7 @@
     "F"
   ],
   "result": {
+    "count": 1,
     "id": "tutorialmod:kaupen_bow"
   }
 }

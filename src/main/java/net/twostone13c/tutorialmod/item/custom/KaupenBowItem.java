@@ -8,26 +8,18 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
-import net.minecraft.world.item.BowItem;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
-import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 import java.util.List;
-import java.util.function.Consumer;
 
 public class KaupenBowItem extends BowItem {
 	// Lower number = faster draw speed (vanilla is 20.0F ticks = 1 second)
@@ -46,15 +38,15 @@ public class KaupenBowItem extends BowItem {
 	
 	// Allow drawing the bow even when you have 0 arrows in your inventory
 	@Override
-	public @NonNull InteractionResult use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
+	public @NonNull InteractionResultHolder<ItemStack> use(@NonNull Level level, @NonNull Player player, @NonNull InteractionHand hand) {
 		player.startUsingItem(hand);
-		return InteractionResult.CONSUME;
+		return InteractionResultHolder.consume(player.getItemInHand(hand));
 	}
-	
+
 	@Override
-	public boolean releaseUsing(@NonNull ItemStack stack, @NonNull Level level, @NonNull LivingEntity entity, int timeLeft) {
+	public void releaseUsing(@NonNull ItemStack stack, @NonNull Level level, @NonNull LivingEntity entity, int timeLeft) {
 		if (!(entity instanceof Player player)) {
-			return false;
+			return;
 		}
 		
 		ItemStack projectileStack = player.getProjectile(stack);
@@ -67,22 +59,27 @@ public class KaupenBowItem extends BowItem {
 		int useDuration = this.getUseDuration(stack, entity) - timeLeft;
 		float power = getCustomPowerForTime(useDuration);
 		if (power < 0.1F) {
-			return false;
+			return;
 		}
 		
-		List<ItemStack> projectiles = List.of(arrowToShoot);
 		if (level instanceof ServerLevel serverLevel) {
-			this.shoot(
-					serverLevel,
-					player,
-					player.getUsedItemHand(),
-					stack,
-					projectiles,
-					power * VELOCITY_MULTIPLIER,
-					0.0F,
-					power >= 1.0F,
-					null
-			);
+			ArrowItem arrowItem = arrowToShoot.getItem() instanceof ArrowItem item ? item : (ArrowItem) Items.ARROW;
+			AbstractArrow arrow = arrowItem.createArrow(serverLevel, arrowToShoot, player, stack);
+			arrow.setBaseDamage(BASE_DAMAGE);
+			arrow.setNoGravity(true);
+			arrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
+			arrow.setRemainingFireTicks(FIRE_SECONDS * 20);
+			arrow.setCritArrow(power >= 1.0F);
+			arrow.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F,
+					power * VELOCITY_MULTIPLIER, 0.0F);
+			if (arrow.isCritArrow()) {
+				arrow.setDeltaMovement(arrow.getDeltaMovement().scale(1.0 + FULL_CHARGE_BONUS_KNOCKBACK * 0.1));
+			}
+			serverLevel.addFreshEntity(arrow);
+			if (arrow.isCritArrow()) {
+				serverLevel.sendParticles(ParticleTypes.CRIT, arrow.getX(), arrow.getY(), arrow.getZ(),
+						18, 0.25, 0.25, 0.25, 0.15);
+			}
 		}
 		
 		level.playSound(
@@ -96,7 +93,6 @@ public class KaupenBowItem extends BowItem {
 				1.0F / (level.getRandom().nextFloat() * 0.4F + 1.2F) + power * 0.5F
 		);
 		player.awardStat(Stats.ITEM_USED.get(this));
-		return true;
 	}
 	
 	private static float getCustomPowerForTime(int chargeTicks) {
@@ -106,68 +102,30 @@ public class KaupenBowItem extends BowItem {
 	}
 	
 	@Override
-	protected void shootProjectile(
-			@NonNull LivingEntity shooter,
-			@NonNull Projectile projectile,
-			int index,
-			float velocity,
-			float inaccuracy,
-			float angle,
-			@Nullable LivingEntity target
-	) {
-		if (projectile instanceof AbstractArrow arrow) {
-			arrow.setBaseDamage(BASE_DAMAGE);
-			arrow.setNoGravity(true);
-			arrow.pickup = AbstractArrow.Pickup.CREATIVE_ONLY;
-			arrow.igniteForSeconds(FIRE_SECONDS);
-		}
-		
-		super.shootProjectile(shooter, projectile, index, velocity, inaccuracy, angle, target);
-		
-		if (projectile instanceof AbstractArrow arrow && arrow.isCritArrow() && shooter.level() instanceof ServerLevel serverLevel) {
-			if (FULL_CHARGE_BONUS_KNOCKBACK > 0) {
-				arrow.setDeltaMovement(arrow.getDeltaMovement().scale(1.0 + (FULL_CHARGE_BONUS_KNOCKBACK * 0.1)));
-			}
-			
-			serverLevel.sendParticles(
-					ParticleTypes.CRIT,
-					arrow.getX(),
-					arrow.getY(),
-					arrow.getZ(),
-					18,
-					0.25,
-					0.25,
-					0.25,
-					0.15
-			);
-		}
-	}
-	
-	@Override
-	public void inventoryTick(@NonNull ItemStack itemStack, @NonNull ServerLevel level, @NonNull Entity owner, @org.jspecify.annotations.Nullable EquipmentSlot slot) {
+	public void inventoryTick(@NonNull ItemStack itemStack, @NonNull Level level, @NonNull Entity owner,
+							  int slotId, boolean isSelected) {
 		if (owner instanceof Player player) {
 			player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 40, 255, false, false, true));
 			player.addEffect(new MobEffectInstance(MobEffects.SATURATION, 40, 255, false, false, true));
-			player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 40, 255, false, false, true));
+			player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 40, 255, false, false, true));
 			player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 40, 255, false, false, true));
 			player.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 40, 255, false, false, true));
 			player.addEffect(new MobEffectInstance(MobEffects.LUCK, 40, 255, false, false, true));
 			player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 40, 255, false, false, true));
 		}
 		
-		super.inventoryTick(itemStack, level, owner, slot);
+		super.inventoryTick(itemStack, level, owner, slotId, isSelected);
 	}
 	
 	@Override
 	public void appendHoverText(
 			@NonNull ItemStack stack,
-			@NonNull TooltipContext context,
-			@NonNull TooltipDisplay display,
-			@NonNull Consumer<Component> tooltipAdder,
+			Item.TooltipContext context,
+			@NonNull List<Component> tooltip,
 			@NonNull TooltipFlag flag
 	) {
-		tooltipAdder.accept(Component.translatable("tooltip.tutorialmod.kaupen_bow.line1").withStyle(ChatFormatting.GOLD));
-		tooltipAdder.accept(Component.translatable("tooltip.tutorialmod.kaupen_bow.line2").withStyle(ChatFormatting.GRAY));
-		super.appendHoverText(stack, context, display, tooltipAdder, flag);
+		tooltip.add(Component.translatable("tooltip.tutorialmod.kaupen_bow.line1").withStyle(ChatFormatting.GOLD));
+		tooltip.add(Component.translatable("tooltip.tutorialmod.kaupen_bow.line2").withStyle(ChatFormatting.GRAY));
+		super.appendHoverText(stack, context, tooltip, flag);
 	}
 }

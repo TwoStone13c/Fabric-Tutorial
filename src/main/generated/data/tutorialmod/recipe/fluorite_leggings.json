@@ -3,7 +3,9 @@
   "category": "equipment",
   "group": "fluorite",
   "key": {
-    "F": "tutorialmod:fluorite"
+    "F": {
+      "item": "tutorialmod:fluorite"
+    }
   },
   "pattern": [
     "FFF",
@@ -11,6 +13,7 @@
     "F F"
   ],
   "result": {
+    "count": 1,
     "id": "tutorialmod:fluorite_leggings"
   }
 }

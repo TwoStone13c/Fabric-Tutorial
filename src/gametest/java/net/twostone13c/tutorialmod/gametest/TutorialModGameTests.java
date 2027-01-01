@@ -1,19 +1,19 @@
 package net.twostone13c.tutorialmod.gametest;
 
-import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.monster.Vex;
-import net.minecraft.world.entity.monster.zombie.Zombie;
+import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -42,7 +42,7 @@ import net.twostone13c.tutorialmod.tags.ModTags;
 
 import java.util.List;
 
-public class TutorialModGameTests {
+public class TutorialModGameTests implements FabricGameTest {
 	private static final Item[] MOD_ITEMS = {
 			ModItems.FLUORITE, ModItems.RAW_FLUORITE, ModItems.CHISEL, ModItems.STRAWBERRY,
 			ModItems.HONEY_BERRIES, ModItems.OBSIDIAN_PICKAXE, ModItems.BEDROCK_PICKAXE,
@@ -63,8 +63,8 @@ public class TutorialModGameTests {
 			ModBlocks.FLUORITE_LAMP, ModBlocks.PEDESTAL_BLOCK, ModBlocks.STRAWBERRY_CROP,
 			ModBlocks.HONEY_BERRY_BUSH, ModBlocks.RICE_CROP
 	};
-
-	@GameTest
+	
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void allModItemsBlocksAndDynamicContentAreRegistered(GameTestHelper helper) {
 		for (Item item : MOD_ITEMS) {
 			helper.assertTrue(TutorialMod.MOD_ID.equals(BuiltInRegistries.ITEM.getKey(item).getNamespace()),
@@ -85,11 +85,11 @@ public class TutorialModGameTests {
 		helper.succeed();
 	}
 	
-	@GameTest
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void magicBlockGlowsAndConvertsItems(GameTestHelper helper) {
 		BlockPos pos = new BlockPos(2, 1, 2);
 		helper.setBlock(pos, ModBlocks.MAGIC_BLOCK);
-		Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, pos.east());
+		Zombie zombie = helper.spawn(EntityType.ZOMBIE, pos.east());
 		var item = helper.spawnItem(Items.IRON_INGOT, pos);
 		BlockState state = helper.getBlockState(pos);
 		
@@ -103,7 +103,7 @@ public class TutorialModGameTests {
 		helper.succeed();
 	}
 	
-	@GameTest
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void lampTogglesAndChiselConvertsBlocks(GameTestHelper helper) {
 		BlockPos lampPos = new BlockPos(1, 1, 1);
 		helper.setBlock(lampPos, ModBlocks.FLUORITE_LAMP);
@@ -129,7 +129,7 @@ public class TutorialModGameTests {
 		helper.succeed();
 	}
 	
-	@GameTest
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void cropsAndBerryBushBehaveAsExpected(GameTestHelper helper) {
 		BlockPos ricePos = new BlockPos(2, 1, 2);
 		helper.setBlock(ricePos.below(), Blocks.WATER);
@@ -154,7 +154,7 @@ public class TutorialModGameTests {
 		helper.succeed();
 	}
 	
-	@GameTest
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void bedrockMiningPickaxeCanDamageBedrock(GameTestHelper helper) {
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		BlockPos pos = helper.absolutePos(new BlockPos(2, 1, 2));
@@ -169,39 +169,38 @@ public class TutorialModGameTests {
 		helper.succeed();
 	}
 	
-	@GameTest
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void kaupenBowFiresAndProvidesItsBuffs(GameTestHelper helper) {
 		ServerPlayer player = makePlayer(helper, new BlockPos(2, 1, 2));
 		player.setYRot(0.0F);
 		player.setXRot(0.0F);
 		ItemStack bow = new ItemStack(ModItems.KAUPEN_BOW);
 		player.setItemInHand(InteractionHand.MAIN_HAND, bow);
-		ModItems.KAUPEN_BOW.inventoryTick(bow, helper.getLevel(), player, EquipmentSlot.MAINHAND);
+		ModItems.KAUPEN_BOW.inventoryTick(bow, helper.getLevel(), player, 0, true);
 		helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION)
-						&& player.hasEffect(net.minecraft.world.effect.MobEffects.RESISTANCE),
+						&& player.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE),
 				"Holding the Kaupen Bow should grant its passive buffs");
 		
-		var target = helper.spawn(EntityTypes.COW, new BlockPos(2, 1, 6));
+		var target = helper.spawn(EntityType.COW, new BlockPos(2, 1, 6));
 		player.startUsingItem(InteractionHand.MAIN_HAND);
 		int duration = ModItems.KAUPEN_BOW.getUseDuration(bow, player);
-		boolean fired = ((KaupenBowItem) ModItems.KAUPEN_BOW).releaseUsing(bow, helper.getLevel(), player, duration - 1);
+		((KaupenBowItem) ModItems.KAUPEN_BOW).releaseUsing(bow, helper.getLevel(), player, duration - 1);
 		List<AbstractArrow> arrows = helper.getLevel().getEntitiesOfClass(AbstractArrow.class,
 				player.getBoundingBox().inflate(16.0));
-		helper.assertTrue(fired && !arrows.isEmpty(), "Kaupen Bow should fire without an arrow in inventory");
-		AbstractArrow arrow = arrows.stream()
-				.filter(candidate -> candidate.isNoGravity() && candidate.isCritArrow())
-				.findFirst().orElseThrow(() -> helper.assertionException("Kaupen Bow arrow should be critical and ignore gravity"));
-		boolean arrowHit = target.hurtServer(helper.getLevel(), helper.getLevel().damageSources().arrow(arrow, player), 1.0F);
+		helper.assertTrue(!arrows.isEmpty(), "Kaupen Bow should fire without an arrow in inventory");
+		AbstractArrow arrow = arrows.get(0);
+		helper.assertTrue(arrow.isNoGravity() && arrow.isCritArrow(), "Kaupen Bow arrow should be critical and ignore gravity");
+		boolean arrowHit = target.hurt(helper.getLevel().damageSources().arrow(arrow, player), 1.0F);
 		helper.assertTrue(arrowHit && target.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING)
 						&& target.hasEffect(net.minecraft.world.effect.MobEffects.POISON)
 						&& target.hasEffect(net.minecraft.world.effect.MobEffects.WITHER),
 				"A critical Kaupen Bow arrow hit should apply its status effects; hit=" + arrowHit
-						+ ", weapon=" + arrow.getWeaponItem() + ", glowing="
+						+ ", glowing="
 						+ target.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING));
 		helper.succeed();
 	}
 	
-	@GameTest
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void sculkbeamStaffHitsTargetsAndProvidesItsBuffs(GameTestHelper helper) {
 		ServerPlayer player = makePlayer(helper, new BlockPos(2, 1, 2));
 		BlockPos origin = helper.absolutePos(new BlockPos(2, 1, 2));
@@ -210,54 +209,54 @@ public class TutorialModGameTests {
 		player.setXRot(0.0F);
 		ItemStack staff = new ItemStack(ModItems.SCULKBEAM_STAFF);
 		player.setItemInHand(InteractionHand.MAIN_HAND, staff);
-		ModItems.SCULKBEAM_STAFF.inventoryTick(staff, helper.getLevel(), player, EquipmentSlot.MAINHAND);
-		Zombie target = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 1, 7));
+		ModItems.SCULKBEAM_STAFF.inventoryTick(staff, helper.getLevel(), player, 0, true);
+		Zombie target = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 7));
 		
 		SculkbeamStaffItem.fireSonicBeam(helper.getLevel(), player, InteractionHand.MAIN_HAND);
 		helper.assertTrue(!target.isAlive(), "Sculkbeam should kill a living target in its path");
 		helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.REGENERATION)
-						&& player.hasEffect(net.minecraft.world.effect.MobEffects.RESISTANCE),
+						&& player.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE),
 				"Holding the Sculkbeam Staff should grant its passive buffs");
 		helper.succeed();
 	}
 	
-	@GameTest
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void spectreStaffShotAppliesDamageAndDebuffs(GameTestHelper helper) {
 		ServerPlayer player = makePlayer(helper, new BlockPos(2, 1, 2));
 		player.setYRot(0.0F);
 		player.setXRot(0.0F);
 		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.SPECTRE_STAFF));
-		Zombie target = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 1, 7));
+		Zombie target = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 7));
 		float initialHealth = target.getHealth();
 		
 		ModItems.SPECTRE_STAFF.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
 		helper.assertTrue(target.getHealth() < initialHealth, "Spectre Staff shot should damage a target through blocks");
-		helper.assertTrue(target.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS)
+		helper.assertTrue(target.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN)
 						&& target.hasEffect(net.minecraft.world.effect.MobEffects.WEAKNESS)
 						&& target.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING),
 				"Spectre Staff shot should apply its debuffs");
 		helper.succeed();
 	}
 	
-	@GameTest
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void spectreStaffSummonsVexesAlliedToPlayers(GameTestHelper helper) {
 		ServerPlayer player = makePlayer(helper, new BlockPos(2, 1, 2));
 		player.setYRot(0.0F);
 		player.setPose(Pose.CROUCHING);
 		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.SPECTRE_STAFF));
-		helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 1, 7));
+		helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 7));
 		
 		ModItems.SPECTRE_STAFF.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
 		List<Vex> vexes = helper.getLevel().getEntitiesOfClass(Vex.class, player.getBoundingBox().inflate(12.0));
 		helper.assertTrue(vexes.size() == 2,
 				"Sneak-using the Spectre Staff should summon two vexes; found " + vexes.size());
 		helper.assertTrue(vexes.stream().allMatch(vex -> vex.isAlliedTo(player)
-						&& vex.entityTags().contains(SpectreStaffItem.SPECTRE_VEX_TAG)),
+						&& vex.getTags().contains(SpectreStaffItem.SPECTRE_VEX_TAG)),
 				"Spectre Staff vexes should be tagged and allied to players");
 		helper.succeed();
 	}
 	
-	@GameTest
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void spectreStaffBlinkMovesPlayerAndGrantsProtection(GameTestHelper helper) {
 		ServerPlayer player = makePlayer(helper, new BlockPos(2, 1, 2));
 		player.setYRot(0.0F);
@@ -269,20 +268,20 @@ public class TutorialModGameTests {
 		ModItems.SPECTRE_STAFF.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
 		helper.assertTrue(start.distanceTo(player.position()) > 1.0,
 				"Sprint-using the Spectre Staff should blink the player forward");
-		helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.RESISTANCE)
+		helper.assertTrue(player.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE)
 						&& player.hasEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY),
 				"Spectre Staff blink should grant brief protection and invisibility");
 		helper.succeed();
 	}
 	
-	@GameTest
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void expDuplicatorBoostsMobAndMiningExperience(GameTestHelper helper) {
 		ServerPlayer player = makePlayer(helper, new BlockPos(2, 1, 2));
 		ItemStack levelTwoTool = enchantedStack(helper, ModItems.FLUORITE_SWORD, 2);
 		player.setItemInHand(InteractionHand.MAIN_HAND, levelTwoTool);
-		Zombie zombie = helper.spawn(EntityTypes.ZOMBIE, new BlockPos(2, 1, 4));
+		Zombie zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(2, 1, 4));
 		int beforeMobXp = player.totalExperience;
-		zombie.hurtServer(helper.getLevel(), helper.getLevel().damageSources().playerAttack(player), 1000.0F);
+		zombie.hurt(helper.getLevel().damageSources().playerAttack(player), 1000.0F);
 		int mobXp = player.totalExperience - beforeMobXp;
 		helper.assertTrue(mobXp > 0 && mobXp % 2_000_000 == 0,
 				"Level II Exp Duplicator should immediately multiply player-kill XP by two million");
@@ -299,7 +298,7 @@ public class TutorialModGameTests {
 		helper.succeed();
 	}
 	
-	@GameTest
+	@GameTest(template = FabricGameTest.EMPTY_STRUCTURE)
 	public void stinkyEffectIsRegisteredAndTicksEveryTick(GameTestHelper helper) {
 		helper.assertTrue(ModEffects.STINKY.value().shouldApplyEffectTickThisTick(1, 0),
 				"Stinky should attempt its effect tick each tick");

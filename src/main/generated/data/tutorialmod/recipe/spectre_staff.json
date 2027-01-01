@@ -2,8 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "O": "minecraft:soul_sand",
-    "S": "minecraft:stick"
+    "O": {
+      "item": "minecraft:soul_sand"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
   },
   "pattern": [
     "O",
@@ -11,6 +15,7 @@
     "S"
   ],
   "result": {
+    "count": 1,
     "id": "tutorialmod:spectre_staff"
   }
 }

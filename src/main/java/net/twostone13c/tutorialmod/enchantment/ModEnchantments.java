@@ -5,9 +5,8 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.Util;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -16,7 +15,7 @@ import net.twostone13c.tutorialmod.tags.ModTags;
 
 public final class ModEnchantments {
 	public static final ResourceKey<Enchantment> EXP_DUPLICATOR = ResourceKey.create(Registries.ENCHANTMENT,
-			Identifier.fromNamespaceAndPath(TutorialMod.MOD_ID, "exp_duplicator"));
+			ResourceLocation.fromNamespaceAndPath(TutorialMod.MOD_ID, "exp_duplicator"));
 	
 	private ModEnchantments() {
 	}
@@ -29,7 +28,7 @@ public final class ModEnchantments {
 				EquipmentSlotGroup.MAINHAND);
 		
 		context.register(EXP_DUPLICATOR, new Enchantment(
-				Component.translatable(Util.makeDescriptionId("enchantment", EXP_DUPLICATOR.identifier())),
+				Component.translatable("enchantment.tutorialmod.exp_duplicator"),
 				definition, HolderSet.empty(), DataComponentMap.EMPTY));
 	}
 }

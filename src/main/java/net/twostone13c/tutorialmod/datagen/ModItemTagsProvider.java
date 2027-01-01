@@ -1,7 +1,7 @@
 package net.twostone13c.tutorialmod.datagen;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
@@ -14,31 +14,30 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.concurrent.CompletableFuture;
 
-public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
-	public ModItemTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
+public class ModItemTagsProvider extends FabricTagProvider.ItemTagProvider {
+	public ModItemTagsProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
 		super(output, registryLookupFuture);
 	}
 
 	@Override
 	protected void addTags(HolderLookup.@NonNull Provider registries) {
-		builder(ModTags.Items.TRANSFORMABLE_ITEMS)
+		getOrCreateTagBuilder(ModTags.Items.TRANSFORMABLE_ITEMS)
 				.add(key(ModItems.FLUORITE))
 				.add(key(Items.IRON_INGOT))
 				.add(key(Items.COAL))
 				.add(key(Items.BRICK));
-
-		builder(ModTags.Items.OBSIDIAN_TOOL_MATERIALS)
+		
+		getOrCreateTagBuilder(ModTags.Items.OBSIDIAN_TOOL_MATERIALS)
 				.add(key(Items.OBSIDIAN));
-
-		builder(ModTags.Items.BEDROCK_TOOL_MATERIALS)
-				.add(key(Items.BEDROCK));
-
-		builder(ModTags.Items.FLUORITE_REPAIR)
+		
+		getOrCreateTagBuilder(ModTags.Items.BEDROCK_TOOL_MATERIALS)
+				.add(key(Items.OBSIDIAN));
+		
+		getOrCreateTagBuilder(ModTags.Items.FLUORITE_REPAIR)
 				.add(key(ModItems.FLUORITE));
 		
-		builder(ModTags.Items.EXP_DUPLICATOR_ENCHANTABLE)
+		getOrCreateTagBuilder(ModTags.Items.EXP_DUPLICATOR_ENCHANTABLE)
 				.addTag(ItemTags.SWORDS)
-				.addTag(ItemTags.SPEARS)
 				.addTag(ItemTags.AXES)
 				.addTag(ItemTags.PICKAXES)
 				.addTag(ItemTags.SHOVELS)
@@ -51,43 +50,41 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 				.add(key(ModItems.CHISEL))
 				.add(key(ModItems.SCULKBEAM_STAFF))
 				.add(key(ModItems.SPECTRE_STAFF));
-
-		builder(ItemTags.SWORDS)
+		
+		getOrCreateTagBuilder(ItemTags.SWORDS)
 				.add(key(ModItems.FLUORITE_SWORD));
-
-		builder(ItemTags.PICKAXES)
+		
+		getOrCreateTagBuilder(ItemTags.PICKAXES)
 				.add(key(ModItems.OBSIDIAN_PICKAXE))
 				.add(key(ModItems.BEDROCK_PICKAXE))
 				.add(key(ModItems.FLUORITE_PICKAXE));
-
-		builder(ItemTags.SHOVELS)
+		
+		getOrCreateTagBuilder(ItemTags.SHOVELS)
 				.add(key(ModItems.FLUORITE_SHOVEL));
-
-		builder(ItemTags.AXES)
+		
+		getOrCreateTagBuilder(ItemTags.AXES)
 				.add(key(ModItems.FLUORITE_AXE));
-
-		builder(ItemTags.HOES)
+		
+		getOrCreateTagBuilder(ItemTags.HOES)
 				.add(key(ModItems.FLUORITE_HOE));
-
-		builder(ItemTags.SPEARS)
-				.add(key(ModItems.FLUORITE_SPEAR));
-
-		builder(ItemTags.HEAD_ARMOR)
+		
+		
+		getOrCreateTagBuilder(ItemTags.HEAD_ARMOR)
 				.add(key(ModItems.FLUORITE_HELMET));
 		
-		builder(ItemTags.CHEST_ARMOR)
+		getOrCreateTagBuilder(ItemTags.CHEST_ARMOR)
 				.add(key(ModItems.FLUORITE_CHESTPLATE));
 		
-		builder(ItemTags.LEG_ARMOR)
+		getOrCreateTagBuilder(ItemTags.LEG_ARMOR)
 				.add(key(ModItems.FLUORITE_LEGGINGS));
 		
-		builder(ItemTags.FOOT_ARMOR)
+		getOrCreateTagBuilder(ItemTags.FOOT_ARMOR)
 				.add(key(ModItems.FLUORITE_BOOTS));
 		
-		builder(ItemTags.BOW_ENCHANTABLE)
+		getOrCreateTagBuilder(ItemTags.BOW_ENCHANTABLE)
 				.add(key(ModItems.KAUPEN_BOW));
-
-		builder(ItemTags.CREEPER_DROP_MUSIC_DISCS)
+		
+		getOrCreateTagBuilder(ItemTags.CREEPER_DROP_MUSIC_DISCS)
 				.add(key(ModItems.BAR_BRAWL_MUSIC_DISC));
 
 	}
